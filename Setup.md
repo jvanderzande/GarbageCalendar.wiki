@@ -1,83 +1,80 @@
 # Setup
 
-1. Download the main script **"script_time_garbagecalendar.lua"** and the directory **"garbagecalendar"** and store them in the **"domoticz/scripts/lua" ** directory.<br>
-2. Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"**.<br>
-3. Edit the following information in file **"garbagecalendarconfig.lua"**:<br>
-  1. Domoticz & Location information:<br>
+  1. Download the main script **"script_time_garbagecalendar.lua"** and the directory **"garbagecalendar"** and store them in the **"domoticz/scripts/lua"** directory.<br>
+  2. Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"**. This will be the file that contains your personal setup and preferences, which will make it easy in the future to upgrade the scripts without have to copy your setup configuration.<br>
+  3. Edit the following information in file **"garbagecalendarconfig.lua"**:
 
-   ```
-   myGarbageDevice = 'Container'      -- The Text devicename in Domoticz
-   ShowNextEvents = 3                 -- indicate the next x events to show in the TEXT Sensor in Domoticz
-   Zipcode = ''     -- Your zipcode
-   Housenr = ''     -- Your housnr
-   Housenrsuf = ''  -- Your housnr suffix  (a/b/c  etc)
-   Hostname = ''    -- Specify the hostname of your website. Only needed for: m_opzet ; m_opzet_api ;
-   Street=''        -- Street name Only needed for: m_ophaalkalender-be
-   ```
-  2. choose one of these modules by removing the "--" in front of the modulename. eg for "mijnafvalwijzer":
+    1. Domoticz & Location information:
+    ```
+    myGarbageDevice = 'Container'      -- The Text devicename in Domoticz
+    ShowNextEvents = 3                 -- indicate the next x events to show in the TEXT Sensor in Domoticz
+    Zipcode = ''     -- Your zipcode
+    Housenr = ''     -- Your housnr
+    Housenrsuf = ''  -- Your housnr suffix  (a/b/c  etc)
+    Hostname = ''    -- Specify the hostname of your website. Only needed for: m_opzet ; m_opzet_api ;
+    Street=''        -- Street name Only needed for: m_ophaalkalender-be
+    ```
+    2. choose one of these modules by removing the "--" in front of the modulename. eg for "mijnafvalwijzer":
+    ```
+    --websitemodule = "m_deafvalapp"
+    --websitemodule = "m_goeree-overflakkee"
+    websitemodule = "m_mijnafvalwijzer"
+    --websitemodule = "m_ophaalkalender-be"
+    --websitemodule = "m_opzet"
+    --websitemodule = "m_opzet_api"
+    --websitemodule = "m_westland"
+    --websitemodule = "m_zuidlimburg"
+    ```
+    3. Specify the appropriate directories (Raspberry Pi example):
+    ```
+    datafilepath     = '/var/tmp'                           -- specify the directory where the garbagecalendar.data & garbagecalendar.log will be stored
+    scriptpath       = '/home/pi/domoticz/scripts/lua'      -- specify the directory for the main "script_time_garbagecalendar.lua" script
+    domoticzjsonpath = '/home/pi/domoticz/scripts/lua'      -- specify the path to domoticz where the JSON.lua file can be found
+    ```
+    4. Update the Configuration section for the Notificaton system in case you like to get warned at the defined times in **"garbagetype_cfg"**:
+    ```
+    NotificationEmailAdress = {'',''}  -- Specify multiple Email Addresses for the notifications. Leave empty to skip email notification
+    Notificationsystem = ''            -- Specify notification system eg "telegram/pushover/gcm/http/kodi/lms/nma/prowl/pushalot/pushbullet/pushsafer" leave empty to skip
+    Notificationscript = ''            -- Specify personal notification script/command eg:  lua sendmessage.lua "@TEXT@"  (where @TEXT@ will be replaced by the notification text.)
+    -- Define how the title and bodytext should look
+    -- @DAY@         ==> Will be replaced by notificationtoday; notificationtomorrow; notificationlonger depending on the days difference. (those are defined below)
+    -- @GARBAGEDATE@ ==> Will be replaced by the pickup date found on the schedule data
+    -- @GARBAGETEXT@ ==> Will be replaced by the text from garbagetype_cfg[].text field
+    --### Dutch example
+    notificationtitle    = 'GarbageCalendar: @DAY@ de @GARBAGETEXT@ aan de weg zetten!'
+    notificationtext     = '@GARBAGETEXT@ wordt @DAY@ opgehaald!'
+    notificationtoday    = 'vandaag'
+    notificationtomorrow = 'morgen'
+    notificationlonger   = 'over @DAYS@ dagen'
+    ```
+    5. Define a line for each garbage type returned by the webrequest. To determine what these garbagetypes should be, you simply run the script the first time with variable **"mydebug = true  -- (true/false)"**. This will always process the datafile and tell you about the missing afval types in the domoticz log like this:
+    ```
+    @GarbageCalendar(m_mijnafvalwijzer): #### -- start -- Add these records to local garbagetype_cfg = {
+       ["pmd"]                              ={hour=19,min=22,daysbefore=1,reminder=0,text="pmd"},
+       ["gft"]                              ={hour=19,min=22,daysbefore=1,reminder=0,text="gft"},
+       ["papier"]                           ={hour=19,min=22,daysbefore=1,reminder=0,text="papier"},
+    #### -- end ----------------------------
+    ```
+    So you simply copy and paste those (3) lines from the log into the below section of **"garbagecalendarconfig.lua"** and update the text field to de description you like to see in the Domoticz text device and the hour & min fields to the time you like to get a notification:
+    ```
+    -- Look at the Domoticz log for any missing records as they will be displayed there and can be just copy/pasted in.
+    -- Fieds description
+    -- hour & min ==> the time the check needs to be performed and notification send when daysbefore is true
+    -- daysbefore ==> 0 means that the notification is send on the day of the planned garbage collection
+    -- daysbefore ==> X means that the notification is send X day(s) before the day of the planned garbage collection
+    -- reminder   ==> Will send a second reminder after x hours. 0=no reminder (needs to be in the same day!)
+    -- text       ==> define the text for the notification and Text Device.
+    -- The "reloaddata" entry is required to run the background process to update the data one time per day.
+    -- The "dummy" entry can be used to force reading the data, update the Domoticz text device and see if there are any errors or missing garbage types.
 
-   ```
-   --websitemodule = "m_deafvalapp"
-   --websitemodule = "m_goeree-overflakkee"
-   websitemodule = "m_mijnafvalwijzer"
-   --websitemodule = "m_ophaalkalender-be"
-   --websitemodule = "m_opzet"
-   --websitemodule = "m_opzet_api"
-   --websitemodule = "m_westland"
-   --websitemodule = "m_zuidlimburg"
-   ```
-   3. Specify the appropriate directories (Raspberry Pi example):
-
-   ```
-   filetemppath     = '/var/tmp'                           -- specify the directory where the garbagecalendar.data & garbagecalendar.log will be stored
-   scriptpath       = '/home/pi/domoticz/scripts/lua'      -- specify the directory for the main "script_time_garbagecalendar.lua" script
-   domoticzjsonpath = '/home/pi/domoticz/scripts/lua'      -- specify the path to domoticz where the JSON.lua file can be found
-   ```
-   4. Update the Configuration section for the Notificaton system in case you like to get warned at the defined times in **"garbagetype_cfg"**:
-   ```
-      NotificationEmailAdress = {'',''}  -- Specify multiple Email Addresses for the notifications. Leave empty to skip email notification
-      Notificationsystem = ''            -- Specify notification system eg "telegram/pushover/gcm/http/kodi/lms/nma/prowl/pushalot/pushbullet/pushsafer" leave empty to skip
-      Notificationscript = ''            -- Specify personal notification script/command eg:  lua sendmessage.lua "@TEXT@"  (where @TEXT@ will be replaced by the notification text.)
-      -- Define how the title and bodytext should look
-      -- @DAY@         ==> Will be replaced by notificationtoday; notificationtomorrow; notificationlonger depending on the days difference. (those are defined below)
-      -- @GARBAGEDATE@ ==> Will be replaced by the pickup date found on the schedule data
-      -- @GARBAGETEXT@ ==> Will be replaced by the text from garbagetype_cfg[].text field
-      --### Dutch example
-      notificationtitle    = 'GarbageCalendar: @DAY@ de @GARBAGETEXT@ aan de weg zetten!'
-      notificationtext     = '@GARBAGETEXT@ wordt @DAY@ opgehaald!'
-      notificationtoday    = 'vandaag'
-      notificationtomorrow = 'morgen'
-      notificationlonger   = 'over @DAYS@ dagen'
-   ```
-
-   5. Define a line for each garbage type returned by the webrequest. To determine what these garbagetypes should be, you simply run the script the first time with variable **"mydebug = true  -- (true/false)"**. This will always process the datafile and tell you about the missing afval types in the domoticz log like this:
-   ```
-   @GarbageCalendar(m_afvalwijzer): #### -- start -- Add these records to local garbagetype_cfg = {
-      ["pmd"]                              ={hour=19,min=22,daysbefore=1,reminder=0,text="pmd"},
-      ["gft"]                              ={hour=19,min=22,daysbefore=1,reminder=0,text="gft"},
-      ["papier"]                           ={hour=19,min=22,daysbefore=1,reminder=0,text="papier"},
-   #### -- end ----------------------------
-   ```
-   So you simply copy and paste those (3) lines from the log into the below section of **"garbagecalendarconfig.lua"** and update the text field to de description you like to see in the Domoticz text device and the hour & min fields to the time you like to get a notification:
-
-      ```
-      -- Look at the Domoticz log for any missing records as they will be displayed there and can be just copy/pasted in.
-      -- Fieds description
-      -- hour & min ==> the time the check needs to be performed and notification send when daysbefore is true
-      -- daysbefore ==> 0 means that the notification is send on the day of the planned garbage collection
-      -- daysbefore ==> X means that the notification is send X day(s) before the day of the planned garbage collection
-      -- reminder   ==> Will send a second reminder after x hours. 0=no reminder (needs to be in the same day!)
-      -- text       ==> define the text for the notification and Text Device.
-      -- The "reloaddata" entry is required to run the background process to update the data one time per day.
-      -- The "dummy" entry can be used to force reading the data, update the Domoticz text device and see if there are any errors or missing garbage types.
-
-      garbagetype_cfg = {
-       -- Add any missing records below this line
-          ["pmd"]                              ={hour=19,min=02,daysbefore=1,reminder=0,text="pmd"},
-          ["gft"]                              ={hour=19,min=02,daysbefore=1,reminder=0,text="gft"},
-          ["papier"]                           ={hour=19,min=02,daysbefore=1,reminder=0,text="papier"},
-      -- Add any missing records above this line
-          ["reloaddata"]                       ={hour=02,min=30,daysbefore=0,reminder=0,text="trigger for reloading data from website into garbagecalendar.data"},
-          ["dummy1"]                           ={hour=02,min=30,daysbefore=0,reminder=0,text="dummy to trigger testing"}}
-      ```
-  6. You should be ready to go now. **ensure you set this field back: "mydebug = false  -- (true/false)"** to avoid a lot of messages in the Domoticz log.
+    garbagetype_cfg = {
+     -- Add any missing records below this line
+        ["pmd"]                              ={hour=19,min=02,daysbefore=1,reminder=0,text="pmd"},
+        ["gft"]                              ={hour=19,min=02,daysbefore=1,reminder=0,text="gft"},
+        ["papier"]                           ={hour=19,min=02,daysbefore=1,reminder=0,text="papier"},
+    -- Add any missing records above this line
+        ["reloaddata"]                       ={hour=02,min=30,daysbefore=0,reminder=0,text="trigger for reloading data from website into garbagecalendar.data"},
+        ["dummy1"]                           ={hour=02,min=30,daysbefore=0,reminder=0,text="dummy to trigger testing"}}
+    ```
+  4. You should be ready to go now. **ensure you set this field back: "mydebug = false  -- (true/false)"** to avoid a lot of messages in the Domoticz log.
+  check the [testing](testing) page in case you need to test/debug your installation.
