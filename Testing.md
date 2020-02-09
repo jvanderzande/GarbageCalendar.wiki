@@ -2,53 +2,53 @@
 
 In case you have issues with your setup you can do the following steps to check for errors:
 
-1. Check if the **garbage.data** and **garbage.log** files are created in the directory you defined in garbagecalendarconfig.lua in variable **datafilepath**.
-   * Check your access and directory name in case the files do not exist.
-   * Set variable **"mydebug = true  -- (true/false)"** and rerun the script. Then check again for these files.
-   * Check the domoticz log for any errors in case they still don't exist.
-2. When both files exist then check the content of **garbage.log** for any errors.
-Also check  **garbage.data** for valid table information looking like this format:
-   ```
-   return {
-   -- Table: {1}
-   {
-      {2},
-      {3},
-   },
-   -- Table: {2}
-   {
-      ["garbagetype"]="pmd",
-      ["wdesc"]="Plastic, Metalen en Drankkartons",
-      ["garbagedate"]="2020-02-11",
-   },
-   -- Table: {3}
-   {
-      ["garbagetype"]="gft",
-      ["wdesc"]="Groente, Fruit en Tuinafval",
-      ["garbagedate"]="2020-02-13",
-   },
-   }
+1. Check if the **garbage.data**,  **garbage_run_modulename.log** and **garbage_web_modulename.log** files are created in the directory you defined in garbagecalendarconfig.lua in variable **datafilepath**:
+    * Check your access and directory name in case the files do not exist.
+    * Set variable **"mydebug = true  -- (true/false)"** and rerun the script. Then check again for these files.
+    * Check the **garbage_run_modulename.log** and domoticz log for any errors in case they still don't exist.
+2. When both files exist then check the content of **garbage_web_modulename.log** for any errors.
+  Also check  **garbage.data** for valid table information looking like this format:
+     ```
+     return {
+     -- Table: {1}
+     {
+        {2},
+        {3},
+     },
+     -- Table: {2}
+     {
+        ["garbagetype"]="pmd",
+        ["wdesc"]="Plastic, Metalen en Drankkartons",
+        ["garbagedate"]="2020-02-11",
+     },
+     -- Table: {3}
+     {
+        ["garbagetype"]="gft",
+        ["wdesc"]="Groente, Fruit en Tuinafval",
+        ["garbagedate"]="2020-02-13",
+     },
+     }
 
-   ```
-3. When the datafile is available and looking good, then check the Domoticz log for any messages in case the text devices isn't updated. Normally it should say something like this in case the new text is the same as the current text (Domoticz text device will still be updated so you can see that the script has ran):
-  ```
-  @GarbageCalendar(m_mijnafvalwijzer): ==> new TEXTSENSOR info:Plastic, Metalen en Drankkartons: Din 11 feb ; Groente, Fruit en Tuinafval: Don 13 feb ; Plastic, Metalen en Drankkartons: Din 18 feb ;
-  @GarbageCalendar(m_mijnafvalwijzer): No updated text for TxtDevice.
-  ```
-  ... and this when there is a update to be made for the text device:
-  ```
-  @GarbageCalendar(m_mijnafvalwijzer): ==> new TEXTSENSOR info:Plastic, Metalen en Drankkartons: Din 11 feb ; Groente, Fruit en Tuinafval: Don 13 feb ; Plastic, Metalen en Drankkartons: Din 18 feb ;
-  @GarbageCalendar(m_mijnafvalwijzer): Update device from:
-  Groente, Fruit en Tuinafval: Don 6 feb
-  Plastic, Metalen en Drankkartons: Din 11 feb
-  Groente, Fruit en Tuinafval: Don 13 feb
-  replace with:
-  Plastic, Metalen en Drankkartons: Din 11 feb
-  Groente, Fruit en Tuinafval: Don 13 feb
-  Plastic, Metalen en Drankkartons: Din 18 feb
-  ```
-  When the Domiticz device name is invalid you see something like this:
-  ```
-  @GarbageCalendar(m_mijnafvalwijzer): Error: Couldn't get the current data from Domoticz text device Container
-  ```
+     ```
+3. When the datafile is available and looking good, then check the **garbage_run_modulename.log** and **Domoticz log** for any messages in case the text devices isn't updated. Normally it should say something like this in case the new text is the same as the current text (Domoticz text device will still be updated so you can see that the script has ran):
+    ```
+    @GarbageCalendar(m_mijnafvalwijzer): ==> found schedule:Plastic, Metalen en Drankkartons: Din 11 feb ; Groente, Fruit en Tuinafval: Don 13 feb ; Plastic, Metalen en Drankkartons: Din 18 feb ;
+    @GarbageCalendar(m_mijnafvalwijzer): No updated text for TxtDevice.
+    ```
+    ... and this when there is a update to be made for the text device:
+    ```
+    @GarbageCalendar(m_mijnafvalwijzer): ==> found schedule:Plastic, Metalen en Drankkartons: Din 11 feb ; Groente, Fruit en Tuinafval: Don 13 feb ; Plastic, Metalen en Drankkartons: Din 18 feb ;
+    @GarbageCalendar(m_mijnafvalwijzer): Update device from:
+    Groente, Fruit en Tuinafval: Don 6 feb
+    Plastic, Metalen en Drankkartons: Din 11 feb
+    Groente, Fruit en Tuinafval: Don 13 feb
+    replace with:
+    Plastic, Metalen en Drankkartons: Din 11 feb
+    Groente, Fruit en Tuinafval: Don 13 feb
+    Plastic, Metalen en Drankkartons: Din 18 feb
+    ```
+    When the Domoticz device name is invalid you see something like this:
+    ```
+    @GarbageCalendar(m_mijnafvalwijzer): Error: Couldn't get the current data from Domoticz text device Container
+    ```
 4. additional checking steps will be added as people start using it and issues are encountered. :-)
