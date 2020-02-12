@@ -82,10 +82,11 @@
       ```
       -- ### define format for text device
       -- date options:
-      --    wd  = weekday in 3 characters as defined below in the weekdays table.
-      --    dd  = day in 2 digits   eg 31
-      --    mm  = month in 2 digits eg 01
-      --    mmm = month abbreviation in 3 characters eg : jan
+      --    wd   = weekday in 3 characters as defined in the daysoftheweek table below. eg Zon;Maa;Din
+      --    dd   = day in 2 digits   eg 31
+      --    mm   = month in 2 digits eg 01
+      --    mmm  = month abbreviation in 3 characters as defined in the ShortMonth table below. eg : jan
+      --    mmmm = month  as defined in the LongMonth table below. eg: januari
       --    yy   = year in 2 digits eg 19
       --    yyyy = year in 4 digits eg 2019
       -- Garbage type description options
@@ -94,7 +95,7 @@
       --    tdesc = Use the description available in the table text field
       textformat = "wd dd mmm - tdesc"
       ```
-    * Define/update the weekday, shorabbreviation to be shown in the text device. see previous topic:
+    * Define/update the weekday, short abbreviation to be shown in the text device. see previous topic:
       ```
       -- Date/day info:
       daysoftheweek={"zon","maa","din","woe","don","vri","zat"}
@@ -109,6 +110,18 @@
       ShowSinglePerType = false
 
       ```
+      example result difference for  ***ShowSinglePerType*** with these upcoming events:
+      ```
+      Grijze bak  - 14-02-2020
+      Groene bak  - 21-02-2020
+      Grijze bak  - 28-02-2020
+      Blauwe bak  - 29-02-2020
+      ```
+      ***ShowSinglePerType = false***
+      ![ShowSinglePerType = false](wiki/domotextdevice_ShowSinglePerType_false.png)
+      ***ShowSinglePerType = true***
+      ![ShowSinglePerType = true](wiki/domotextdevice_ShowSinglePerType_true.png)
+
 5. You should be ready to go now. Ensure you reset the mydebug to: <br>
    **"mydebug = false  -- (true/false)"** <br>
    to avoid a lot of messages in the Domoticz log.
