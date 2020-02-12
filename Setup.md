@@ -118,9 +118,9 @@
       Blauwe bak  - 29-02-2020
       ```
       ***ShowSinglePerType = false***
-      ![ShowSinglePerType = false](wiki/domotextdevice_ShowSinglePerType_false.png)
+      ![ShowSinglePerType = false](domotextdevice_ShowSinglePerType_false.png)
       ***ShowSinglePerType = true***
-      ![ShowSinglePerType = true](wiki/domotextdevice_ShowSinglePerType_true.png)
+      ![ShowSinglePerType = true](domotextdevice_ShowSinglePerType_true.png)
 
 5. You should be ready to go now. Ensure you reset the mydebug to: <br>
    **"mydebug = false  -- (true/false)"** <br>
