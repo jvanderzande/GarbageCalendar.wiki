@@ -1,3 +1,6 @@
+# Prerequisites
+  * lua must be installed which can be checked by running the following command: ***lua -v***<br>
+    Install lua52 in case it isn't installed yet. 
 # Setup
 1. Create a Dummy Text Sensor in Domoticz and remember the name you gave it. eg "Container"  
 2. Download the main script **"script_time_garbagecalendar.lua"** and the directory **"garbagecalendar"**, including all the files in it, and store them in the **"domoticz/scripts/lua"** directory.<br>
