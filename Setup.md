@@ -1,7 +1,7 @@
 # Prerequisites
-  * ***lua must be installed which can be checked by running the following command: ***lua -v***<br>
+  * ***lua*** must be installed which can be checked by running the following command: ***lua -v***<br>
     Install lua52 in case it isn't installed yet. 
-  * ***curl must be installed which can be checked by running the following command: ***curl --version***<br>
+  * ***curl*** must be installed which can be checked by running the following command: ***curl --version***<br>
   
 # Setup
 1. Create a Dummy Text Sensor in Domoticz and remember the name you gave it. eg "Container"  
