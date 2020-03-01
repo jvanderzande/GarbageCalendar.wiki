@@ -1,8 +1,8 @@
 # Prerequisites
   * ***lua*** must be installed which can be checked by running the following command: ***lua -v***<br>
-    Install lua52 in case it isn't installed yet. 
+    Install lua52 in case it isn't installed yet.
   * ***curl*** must be installed which can be checked by running the following command: ***curl --version***<br>
-  
+
 # Setup
 1. Create a Dummy Text Sensor in Domoticz and remember the name you gave it. eg "Container"  
 2. Download the main script **"script_time_garbagecalendar.lua"** and the directory **"garbagecalendar"**, including all the files in it, and store them in the **"domoticz/scripts/lua"** directory.<br>
@@ -30,6 +30,7 @@
       --websitemodule = "m_opzet"
       --websitemodule = "m_opzet_api"
       --websitemodule = "m_westland"
+      --websitemodule = "m_ximmio"
       --websitemodule = "m_zuidlimburg"
       ```
     * Specify the appropriate directories (Raspberry Pi example):

@@ -18,8 +18,12 @@ The <b>m_opzet_api.lua</b> script is created for those municipalities that use O
 
 ## m_ophaalkalender-be
 This script is for the site www.ophaalkalender.be for the municipalities supported by https://www.fostplus.be
+
 ## m_westland
 This script is for the site huisvuilkalender.gemeentewestland.nl for the municipality Westland.
+
+## m_ximmio
+This script is for the site https://wasteapi.2go-mobile.com/api for the municipalities supported by https://ximmio.com/referenties/ like Almere.
 
 ## m_zuidlimburg (RD4)
 This script is for the site www.rd4info.nl for the municipalities in Zuid Limburg.
