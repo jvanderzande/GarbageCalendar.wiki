@@ -9,55 +9,54 @@
 1. Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"**. This will be the file that contains your personal setup and preferences, which will make it easy in the future to upgrade the scripts without have to copy your setup configuration.<br>
 1. Edit the following information in file **"garbagecalendarconfig.lua"**:
     1. Domoticz & Location information:
-      ```
-      myGarbageDevice = 'Container'      -- The Text devicename in Domoticz
-      ShowNextEvents = 3                 -- indicate the next x events to show in the TEXT Sensor in Domoticz
-      Zipcode = ''     -- Your zipcode
-      Housenr = ''     -- Your housnr
-      Housenrsuf = ''  -- Your housnr suffix  (a/b/c  etc)
-      Hostname = ''    -- Specify the hostname of your website. Only needed for: m_opzet ; m_opzet_api ;
-      Street=''        -- Street name Only needed for: m_ophaalkalender-be
-      ```
+       ```
+       myGarbageDevice = 'Container'      -- The Text devicename in Domoticz
+       ShowNextEvents = 3                 -- indicate the next x events to show in the TEXT Sensor in Domoticz
+       Zipcode = ''     -- Your zipcode
+       Housenr = ''     -- Your housnr
+       Housenrsuf = ''  -- Your housnr suffix  (a/b/c  etc)
+       Hostname = ''    -- Specify the hostname of your website. Only needed for: m_opzet ; m_opzet_api ;
+       Street=''        -- Street name Only needed for: m_ophaalkalender-be
+       ```
     1. choose one of these modules by removing the "--" in front of the modulename. eg for "mijnafvalwijzer":
-
-      ```
-      --websitemodule = "m_deafvalapp"
-      --websitemodule = "m_goeree-overflakkee"
-      websitemodule = "m_mijnafvalwijzer"
-      --websitemodule = "m_ophaalkalender-be"
-      --websitemodule = "m_opzet"
-      --websitemodule = "m_opzet_api"
-      --websitemodule = "m_westland"
-      --websitemodule = "m_ximmio"
-      --websitemodule = "m_zuidlimburg"
-      ```
+       ```
+       --websitemodule = "m_deafvalapp"
+       --websitemodule = "m_goeree-overflakkee"
+       websitemodule = "m_mijnafvalwijzer"
+       --websitemodule = "m_ophaalkalender-be"
+       --websitemodule = "m_opzet"
+       --websitemodule = "m_opzet_api"
+       --websitemodule = "m_westland"
+       --websitemodule = "m_ximmio"
+       --websitemodule = "m_zuidlimburg"
+       ```
     1. Specify the appropriate directories (Raspberry Pi example):
-      ```
-      datafilepath     = '/var/tmp'                           -- specify the directory where the garbagecalendar_modulesname.data & garbagecalendar.log will be stored
-      scriptpath       = '/home/pi/domoticz/scripts/lua'      -- specify the directory for the main "script_time_garbagecalendar.lua" script
-      domoticzjsonpath = '/home/pi/domoticz/scripts/lua'      -- specify the path to Domoticz where the JSON.lua file can be found
-      ```
+       ```
+       datafilepath     = '/var/tmp'                           -- specify the directory where the garbagecalendar_modulesname.data & garbagecalendar.log will be stored
+       scriptpath       = '/home/pi/domoticz/scripts/lua'      -- specify the directory for the main "script_time_garbagecalendar.lua" script
+       domoticzjsonpath = '/home/pi/domoticz/scripts/lua'      -- specify the path to Domoticz where the JSON.lua file can be found
+       ```
     1. Define a line for each garbage type returned by the webrequest. To determine what these garbagetypes should be, you simply run the script the first time with variable **"mydebug = true  -- (true/false)"**. This will always process the datafile and tell you about the missing garbage types in the domoticz log like this:
-      ```
+       ```
        @GarbageCal(m_mijnafvalwijzer): #### -- start -- Add these records to local garbagetype_cfg = {
          ["pmd"]                              ={hour=19,min=22,daysbefore=1,reminder=0,text="pmd"},
          ["gft"]                              ={hour=19,min=22,daysbefore=1,reminder=0,text="gft"},
          ["papier"]                           ={hour=19,min=22,daysbefore=1,reminder=0,text="papier"},
        @GarbageCal(m_mijnafvalwijzer): #### -- end ----------------------------
-      ```
-      So you simply copy and paste those (3) lines from the log into the below section of **"garbagecalendarconfig.lua"** and update the text field to de description you like to see in the Domoticz text device and the hour & min fields to the time you like to get a notification:
-      ```
-      -- Look at the Domoticz log for any missing records as they will be displayed there and can be just copy/pasted in.
-      -- Fields description:
-      -- hour & min ==> the time the check needs to be performed and notification send when daysbefore is true
-      -- daysbefore ==> 0 means that the notification is send on the day of the planned garbage collection
-      -- daysbefore ==> X means that the notification is send X day(s) before the day of the planned garbage collection
-      -- reminder   ==> Will send a second reminder after x hours. 0=no reminder (needs to be in the same day!)
-      -- text       ==> define the text for the notification and Text Device.
-      -- The "reloaddata" entry is required to run the background process to update the data one time per day.
-      -- The "dummy" entry can be used to force reading the data, update the Domoticz text device and see if there are any errors or missing garbage types.
+       ```
+       So you simply copy and paste those (3) lines from the log into the below section of **"garbagecalendarconfig.lua"** and update the text field to de description you like to see in the Domoticz text device and the hour & min fields to the time you like to get a notification:
+       ```
+       -- Look at the Domoticz log for any missing records as they will be displayed there and can be just copy/pasted in.
+       -- Fields description:
+       -- hour & min ==> the time the check needs to be performed and notification send when daysbefore is true
+       -- daysbefore ==> 0 means that the notification is send on the day of the planned garbage collection
+       -- daysbefore ==> X means that the notification is send X day(s) before the day of the planned garbage collection
+       -- reminder   ==> Will send a second reminder after x hours. 0=no reminder (needs to be in the same day!)
+       -- text       ==> define the text for the notification and Text Device.
+       -- The "reloaddata" entry is required to run the background process to update the data one time per day.
+       -- The "dummy" entry can be used to force reading the data, update the Domoticz text device and see if there are any errors or missing garbage types.
 
-      garbagetype_cfg = {
+       garbagetype_cfg = {
         -- Add any missing records below this line
         ["pmd"]                              ={hour=19,min=02,daysbefore=1,reminder=0,text="pmd"},
         ["gft"]                              ={hour=19,min=02,daysbefore=1,reminder=0,text="gft"},
@@ -65,66 +64,66 @@
         -- Add any missing records above this line
         ["reloaddata"]                       ={hour=02,min=30,daysbefore=0,reminder=0,text="trigger for reloading data from website into garbagecalendar_modulesname.data"},
         ["dummy1"]                           ={hour=02,min=30,daysbefore=0,reminder=0,text="dummy to trigger testing"}}
-      ```
+       ```
     1. Optionally update the Configuration section for the Notification system in case you like to get warned at the defined times in **"garbagetype_cfg"**:
-      ```
-      NotificationEmailAdress = {'',''}  -- Specify multiple Email Addresses for the notifications. Leave empty to skip email notification
-      Notificationsystem = ''            -- Specify notification system eg "telegram/pushover/gcm/http/kodi/lms/nma/prowl/pushalot/pushbullet/pushsafer" leave empty to skip
-      Notificationscript = ''            -- Specify personal notification script/command eg:  lua sendmessage.lua "@TEXT@"  (where @TEXT@ will be replaced by the notification text.)
-      -- Define how the title and bodytext should look
-      -- @DAY@         ==> Will be replaced by notificationtoday; notificationtomorrow; notificationlonger depending on the days difference. (those are defined below)
-      -- @GARBAGEDATE@ ==> Will be replaced by the pickup date found on the schedule data
-      -- @GARBAGETEXT@ ==> Will be replaced by the text from garbagetype_cfg[].text field
-      --### Dutch example
-      notificationtitle    = 'GarbageCalendar: @DAY@ de @GARBAGETEXT@ aan de weg zetten!'
-      notificationtext     = '@GARBAGETEXT@ wordt @DAY@ opgehaald!'
-      notificationtoday    = 'vandaag'
-      notificationtomorrow = 'morgen'
-      notificationlonger   = 'over @DAYS@ dagen'
-      ```
+       ```
+       NotificationEmailAdress = {'',''}  -- Specify multiple Email Addresses for the notifications. Leave empty to skip email notification
+       Notificationsystem = ''            -- Specify notification system eg "telegram/pushover/gcm/http/kodi/lms/nma/prowl/pushalot/pushbullet/pushsafer" leave empty to skip
+       Notificationscript = ''            -- Specify personal notification script/command eg:  lua sendmessage.lua "@TEXT@"  (where @TEXT@ will be replaced by the notification text.)
+       -- Define how the title and bodytext should look
+       -- @DAY@         ==> Will be replaced by notificationtoday; notificationtomorrow; notificationlonger depending on the days difference. (those are defined below)
+       -- @GARBAGEDATE@ ==> Will be replaced by the pickup date found on the schedule data
+       -- @GARBAGETEXT@ ==> Will be replaced by the text from garbagetype_cfg[].text field
+       --### Dutch example
+       notificationtitle    = 'GarbageCalendar: @DAY@ de @GARBAGETEXT@ aan de weg zetten!'
+       notificationtext     = '@GARBAGETEXT@ wordt @DAY@ opgehaald!'
+       notificationtoday    = 'vandaag'
+       notificationtomorrow = 'morgen'
+       notificationlonger   = 'over @DAYS@ dagen'
+       ```
     1. Optionally updated the default text format for the Domoticz text device in this section::
-      ```
-      -- ### define format for text device
-      -- date options:
-      --    wd   = weekday in 3 characters as defined in the daysoftheweek table below. eg Zon;Maa;Din
-      --    dd   = day in 2 digits   eg 31
-      --    mm   = month in 2 digits eg 01
-      --    mmm  = month abbreviation in 3 characters as defined in the ShortMonth table below. eg : jan
-      --    mmmm = month  as defined in the LongMonth table below. eg: januari
-      --    yy   = year in 2 digits eg 19
-      --    yyyy = year in 4 digits eg 2019
-      -- Garbage type description options
-      --    sdesc = short garbage type description from Website  eg pmd
-      --    ldesc = long garbage type description from Website when available, will be replaced by table description when not
-      --    tdesc = Use the description available in the table text field
-      textformat = "wd dd mmm - tdesc"
-      ```
+       ```
+       -- ### define format for text device
+       -- date options:
+       --    wd   = weekday in 3 characters as defined in the daysoftheweek table below. eg Zon;Maa;Din
+       --    dd   = day in 2 digits   eg 31
+       --    mm   = month in 2 digits eg 01
+       --    mmm  = month abbreviation in 3 characters as defined in the ShortMonth table below. eg : jan
+       --    mmmm = month  as defined in the LongMonth table below. eg: januari
+       --    yy   = year in 2 digits eg 19
+       --    yyyy = year in 4 digits eg 2019
+       -- Garbage type description options
+       --    sdesc = short garbage type description from Website  eg pmd
+       --    ldesc = long garbage type description from Website when available, will be replaced by table description when not
+       --    tdesc = Use the description available in the table text field
+       textformat = "wd dd mmm - tdesc"
+       ```
     1. Define/update the weekday, short abbreviation to be shown in the text device. see previous topic:
-      ```
-      -- Date/day info:
-      daysoftheweek={"zon","maa","din","woe","don","vri","zat"}
-      ShortMonth={"jan","feb","maa","apr","mei","jun","jul","aug","sep","okt","nov","dec"}
-      LongMonth={"januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"}
-      ```
+       ```
+       -- Date/day info:
+       daysoftheweek={"zon","maa","din","woe","don","vri","zat"}
+       ShortMonth={"jan","feb","maa","apr","mei","jun","jul","aug","sep","okt","nov","dec"}
+       LongMonth={"januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"}
+       ```
     1. Optionally define whether you like to see the upcoming event including duplicate garbage types or the next x events of unique garbage type events:
-      ```
-      -- ### define what to show in the Domoticz text device
+       ```
+       -- ### define what to show in the Domoticz text device
          -- false => show multiple occurrences of a garbagetype
          -- true  => show one the next occurrence for a unique garbagetype
-      ShowSinglePerType = false
+       ShowSinglePerType = false
 
-      ```
-      example result difference for  ***ShowSinglePerType*** with these upcoming events:
-      ```
-      Grijze bak  - 14-02-2020
-      Groene bak  - 21-02-2020
-      Grijze bak  - 28-02-2020
-      Blauwe bak  - 29-02-2020
-      ```
-      ***ShowSinglePerType = false***
-      ![ShowSinglePerType = false](domotextdevice_ShowSinglePerType_false.png)
-      ***ShowSinglePerType = true***
-      ![ShowSinglePerType = true](domotextdevice_ShowSinglePerType_true.png)
+       ```
+       example result difference for  ***ShowSinglePerType*** with these upcoming events:
+       ```
+       Grijze bak  - 14-02-2020
+       Groene bak  - 21-02-2020
+       Grijze bak  - 28-02-2020
+       Blauwe bak  - 29-02-2020
+       ```
+       ***ShowSinglePerType = false***
+       ![ShowSinglePerType = false](domotextdevice_ShowSinglePerType_false.png)
+       ***ShowSinglePerType = true***
+       ![ShowSinglePerType = true](domotextdevice_ShowSinglePerType_true.png)
 
 1. You should be ready to go now. Ensure you reset the mydebug to: <br>
    **"mydebug = false  -- (true/false)"** <br>
