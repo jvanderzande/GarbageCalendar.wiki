@@ -5,11 +5,10 @@
 
 # Setup
 1. Create a Dummy Text Sensor in Domoticz and remember the name you gave it. eg "Container"  
-2. Download the main script **"script_time_garbagecalendar.lua"** and the directory **"garbagecalendar"**, including all the files in it, and store them in the **"domoticz/scripts/lua"** directory.<br>
-3. Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"**. This will be the file that contains your personal setup and preferences, which will make it easy in the future to upgrade the scripts without have to copy your setup configuration.<br>
-4. Edit the following information in file **"garbagecalendarconfig.lua"**:
-    * Domoticz & Location information:
-
+1. Download the main script **"script_time_garbagecalendar.lua"** and the directory **"garbagecalendar"**, including all the files in it, and store them in the **"domoticz/scripts/lua"** directory.<br>
+1. Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"**. This will be the file that contains your personal setup and preferences, which will make it easy in the future to upgrade the scripts without have to copy your setup configuration.<br>
+1. Edit the following information in file **"garbagecalendarconfig.lua"**:
+    1. Domoticz & Location information:
       ```
       myGarbageDevice = 'Container'      -- The Text devicename in Domoticz
       ShowNextEvents = 3                 -- indicate the next x events to show in the TEXT Sensor in Domoticz
@@ -19,8 +18,7 @@
       Hostname = ''    -- Specify the hostname of your website. Only needed for: m_opzet ; m_opzet_api ;
       Street=''        -- Street name Only needed for: m_ophaalkalender-be
       ```
-
-    * choose one of these modules by removing the "--" in front of the modulename. eg for "mijnafvalwijzer":
+    1. choose one of these modules by removing the "--" in front of the modulename. eg for "mijnafvalwijzer":
 
       ```
       --websitemodule = "m_deafvalapp"
@@ -33,13 +31,13 @@
       --websitemodule = "m_ximmio"
       --websitemodule = "m_zuidlimburg"
       ```
-    * Specify the appropriate directories (Raspberry Pi example):
+    1. Specify the appropriate directories (Raspberry Pi example):
       ```
       datafilepath     = '/var/tmp'                           -- specify the directory where the garbagecalendar_modulesname.data & garbagecalendar.log will be stored
       scriptpath       = '/home/pi/domoticz/scripts/lua'      -- specify the directory for the main "script_time_garbagecalendar.lua" script
       domoticzjsonpath = '/home/pi/domoticz/scripts/lua'      -- specify the path to Domoticz where the JSON.lua file can be found
       ```
-    * Define a line for each garbage type returned by the webrequest. To determine what these garbagetypes should be, you simply run the script the first time with variable **"mydebug = true  -- (true/false)"**. This will always process the datafile and tell you about the missing garbage types in the domoticz log like this:
+    1. Define a line for each garbage type returned by the webrequest. To determine what these garbagetypes should be, you simply run the script the first time with variable **"mydebug = true  -- (true/false)"**. This will always process the datafile and tell you about the missing garbage types in the domoticz log like this:
       ```
        @GarbageCal(m_mijnafvalwijzer): #### -- start -- Add these records to local garbagetype_cfg = {
          ["pmd"]                              ={hour=19,min=22,daysbefore=1,reminder=0,text="pmd"},
@@ -68,7 +66,7 @@
         ["reloaddata"]                       ={hour=02,min=30,daysbefore=0,reminder=0,text="trigger for reloading data from website into garbagecalendar_modulesname.data"},
         ["dummy1"]                           ={hour=02,min=30,daysbefore=0,reminder=0,text="dummy to trigger testing"}}
       ```
-    * Optionally update the Configuration section for the Notification system in case you like to get warned at the defined times in **"garbagetype_cfg"**:
+    1. Optionally update the Configuration section for the Notification system in case you like to get warned at the defined times in **"garbagetype_cfg"**:
       ```
       NotificationEmailAdress = {'',''}  -- Specify multiple Email Addresses for the notifications. Leave empty to skip email notification
       Notificationsystem = ''            -- Specify notification system eg "telegram/pushover/gcm/http/kodi/lms/nma/prowl/pushalot/pushbullet/pushsafer" leave empty to skip
@@ -84,7 +82,7 @@
       notificationtomorrow = 'morgen'
       notificationlonger   = 'over @DAYS@ dagen'
       ```
-    * Optionally updated the default text format for the Domoticz text device in this section::
+    1. Optionally updated the default text format for the Domoticz text device in this section::
       ```
       -- ### define format for text device
       -- date options:
@@ -101,14 +99,14 @@
       --    tdesc = Use the description available in the table text field
       textformat = "wd dd mmm - tdesc"
       ```
-    * Define/update the weekday, short abbreviation to be shown in the text device. see previous topic:
+    1. Define/update the weekday, short abbreviation to be shown in the text device. see previous topic:
       ```
       -- Date/day info:
       daysoftheweek={"zon","maa","din","woe","don","vri","zat"}
       ShortMonth={"jan","feb","maa","apr","mei","jun","jul","aug","sep","okt","nov","dec"}
       LongMonth={"januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"}
       ```
-    * Optionally define whether you like to see the upcoming event including duplicate garbage types or the next x events of unique garbage type events:
+    1. Optionally define whether you like to see the upcoming event including duplicate garbage types or the next x events of unique garbage type events:
       ```
       -- ### define what to show in the Domoticz text device
          -- false => show multiple occurrences of a garbagetype
@@ -128,7 +126,7 @@
       ***ShowSinglePerType = true***
       ![ShowSinglePerType = true](domotextdevice_ShowSinglePerType_true.png)
 
-5. You should be ready to go now. Ensure you reset the mydebug to: <br>
+1. You should be ready to go now. Ensure you reset the mydebug to: <br>
    **"mydebug = false  -- (true/false)"** <br>
    to avoid a lot of messages in the Domoticz log.
    check the [testing](testing) page in case you need to test/debug your installation.
