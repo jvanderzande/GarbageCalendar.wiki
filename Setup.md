@@ -36,7 +36,7 @@
        scriptpath       = '/home/pi/domoticz/scripts/lua'      -- specify the directory for the main "script_time_garbagecalendar.lua" script
        domoticzjsonpath = '/home/pi/domoticz/scripts/lua'      -- specify the path to Domoticz where the JSON.lua file can be found
        ```
-    1. Define a line for each garbage type returned by the webrequest. To determine what these garbagetypes should be, you simply run the script the first time with variable **"mydebug = true  -- (true/false)"**. This will always process the datafile and tell you about the missing garbage types in the domoticz log like this:
+    1. To allow for notifications you need to define a line for each garbage type returned by the webrequest. To determine what these garbagetypes should be, you simply run the script the first time with variable **"mydebug = true  -- (true/false)"**. This will always process the datafile and tell you about the missing garbage types in the domoticz log like this:
        ```
        @GarbageCal(m_mijnafvalwijzer): #### -- start -- Add these records to local garbagetype_cfg = {
          ["pmd"]                              ={hour=19,min=22,daysbefore=1,reminder=0,text="pmd"},
@@ -80,12 +80,14 @@
        notificationtoday    = 'vandaag'
        notificationtomorrow = 'morgen'
        notificationlonger   = 'over @DAYS@ dagen'
+       notificationdate     = 'dd mmm yyyy'   -- @GARBAGEDATE@ format -> Options are the same as available for textformat date options
        ```
     1. Optionally updated the default text format for the Domoticz text device in this section::
        ```
        -- ### define format for text device
        -- date options:
        --    wd   = weekday in 3 characters as defined in the daysoftheweek table below. eg Zon;Maa;Din
+       --    wdd  = weekday as defined in the Longdaysoftheweek table below. eg zondag;maandag;dinsdag
        --    dd   = day in 2 digits   eg 31
        --    mm   = month in 2 digits eg 01
        --    mmm  = month abbreviation in 3 characters as defined in the ShortMonth table below. eg : jan
@@ -102,6 +104,7 @@
        ```
        -- Date/day info:
        daysoftheweek={"zon","maa","din","woe","don","vri","zat"}
+       Longdaysoftheweek={"zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"}
        ShortMonth={"jan","feb","maa","apr","mei","jun","jul","aug","sep","okt","nov","dec"}
        LongMonth={"januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"}
        ```

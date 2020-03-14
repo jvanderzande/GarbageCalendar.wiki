@@ -12,7 +12,7 @@ In case you have issues with your setup you can do the following steps to check 
     * Check your access and directory name in case the files do not exist.
     * Set variable **"mydebug = true  -- (true/false)"** and rerun the script. Then check again for these files.
     * Check the **garbage_run_modulename.log**, **garbage_run_update_modulename.log** and domoticz log for any errors in case they still don't exist.
-2. When these files exist then check the content of **garbage_web_modulename.log** for any errors.
+1. When these files exist then check the content of **garbage_web_modulename.log** for any errors.
   Also check  **garbage.data** for valid table information looking like this format:
      ```
      return {
@@ -36,7 +36,7 @@ In case you have issues with your setup you can do the following steps to check 
      }
 
      ```
-3. When the datafile is available and looking good, then check the **garbage_run_modulename.log** ,  **garbage_run_update_modulename.log** and **Domoticz log** for any messages in case the text devices isn't updated. Normally it should say something like this in case the new text is the same as the current text (Domoticz text device will still be updated so you can see that the script has ran):
+1. When the datafile is available and looking good, then check the **garbage_run_modulename.log** ,  **garbage_run_update_modulename.log** and **Domoticz log** for any messages in case the text devices isn't updated. Normally it should say something like this in case the new text is the same as the current text (Domoticz text device will still be updated so you can see that the script has ran):
     ```
     @GarbageCalendar(m_mijnafvalwijzer): ==> found schedule:Plastic, Metalen en Drankkartons: Din 11 feb ; Groente, Fruit en Tuinafval: Don 13 feb ; Plastic, Metalen en Drankkartons: Din 18 feb ;
     @GarbageCalendar(m_mijnafvalwijzer): No updated text for TxtDevice.
@@ -57,4 +57,8 @@ In case you have issues with your setup you can do the following steps to check 
     ```
     @GarbageCalendar(m_mijnafvalwijzer): Error: Couldn't get the current data from Domoticz text device Container
     ```
-4. additional checking steps will be added as people start using it and issues are encountered. :-)
+1. Notification issues:
+   1. Ensure a record for each garbagetype is added to the garbagetype_cfg table. The log will contain a Warning section when you are missing any record in this table. (see Setup page section 4.iv)
+   1. Ensure you defined an appropriate notification service configured and tested in Domoticz, as defined in Setup paragraph 5.
+
+1. additional checking steps will be added as people start using it and issues are encountered. :-)
