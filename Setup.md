@@ -49,13 +49,15 @@
        ```
        -- Look at the Domoticz log for any missing records as they will be displayed there and can be just copy/pasted in.
        -- Fields description:
-       -- hour & min ==> the time the check needs to be performed and notification send when daysbefore is true
-       -- daysbefore ==> 0 means that the notification is send on the day of the planned garbage collection
-       -- daysbefore ==> X means that the notification is send X day(s) before the day of the planned garbage collection
-       -- reminder   ==> Will send a second reminder after x hours. 0=no reminder (needs to be in the same day!)
-       -- text       ==> define the text for the notification and Text Device.
+           -- hour & min ==> the time the check needs to be performed and notification send when daysbefore is true
+           -- daysbefore ==> 0 means that the notification is send on the day of the planned garbage collection
+           -- daysbefore ==> X means that the notification is send X day(s) before the day of the planned garbage collection
+           -- reminder   ==> Will send a second reminder after x hours. 0=no reminder (needs to be in the same day!)
+           -- text       ==> define the text for the notification and Text Device.
+           -- active     ==> (optional) default:active="on". active="off" when you want to disable the notification for this single line.
+
        -- The "reloaddata" entry is required to run the background process to update the data one time per day.
-       -- The "dummy" entry can be used to force reading the data, update the Domoticz text device and see if there are any errors or missing garbage types.
+       -- The "dummy" entry can be used to force reading the data, update the Domoticz text device and see if there are any errors or missing garbadge types.
 
        garbagetype_cfg = {
         -- Add any missing records below this line
@@ -63,6 +65,7 @@
         ["gft"]                              ={hour=19,min=02,daysbefore=1,reminder=0,text="gft"},
         ["papier"]                           ={hour=19,min=02,daysbefore=1,reminder=0,text="papier"},
         -- Add any missing records above this line
+        --  "reloaddata" is used to start the background update process at this given time.
         ["reloaddata"]                       ={hour=02,min=30,daysbefore=0,reminder=0,text="trigger for reloading data from website into garbagecalendar_modulesname.data"},
         ["dummy1"]                           ={hour=02,min=30,daysbefore=0,reminder=0,text="dummy to trigger testing"}}
        ```
