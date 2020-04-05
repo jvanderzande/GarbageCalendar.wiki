@@ -6,7 +6,7 @@
 # Setup
 1. Create a Dummy Text Sensor in Domoticz and remember the name you gave it. eg "Container"  
 1. Download the main script **"script_time_garbagecalendar.lua"** and the directory **"garbagecalendar"**, including all the files in it, and store them in the **"domoticz/scripts/lua"** directory.<br>
-1. Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"**. This will be the file that contains your personal setup and preferences, which will make it easy in the future to upgrade the scripts without have to copy your setup configuration.<br>
+1. Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"**. This will be the file that contains your personal setup and preferences, which will make it easy in the future to upgrade the scripts from Github without loosing your personal configuration settings.<br>
 1. Edit the following information in file **"garbagecalendarconfig.lua"**:
     1. Domoticz & Location information:
        ```
@@ -15,9 +15,26 @@
        Zipcode = ''     -- Your zipcode
        Housenr = ''     -- Your housnr
        Housenrsuf = ''  -- Your housnr suffix  (a/b/c  etc)
-       Hostname = ''    -- Specify the hostname of your website. Only needed for: m_opzet ; m_opzet_api ;
+       Hostname = ''    -- m_opzet & m_opzet_api: Specify the hostname of your website.
+                        -- *m_ximmio: Specify the companycode. (See m_ximmio.lua on how to find this code).
        Street=''        -- Street name Only needed for: m_ophaalkalender-be
        ```
+       **Required information per module:** (R=Required/O=Optional)
+       |Module|Zipcode|Housenr|Housenrsuf|Hostname|Street|
+       | --- | :---: | :---: | :---: | :---: | :---: |
+       |m_deafvalapp |R|R|O|||
+       |m_Goeree|R|R|O|||
+       |m_mijnafvalwijzer|R|R|O|||
+       |m_Montferland|R|R|O|||
+       |m_ophaalkalender|R|R|O||R|
+       |m_opzet|R|R|O|R||
+       |m_opzet_api|R|R|O|R||
+       |m_Westland|R|R|O|||
+       |m_ximmio|R|R|O|R*||
+       |m_zuidlimburg|R|R|O|||
+
+
+
     1. choose one of these modules by removing the "--" in front of the modulename. eg for "mijnafvalwijzer":
        ```
        --websitemodule = "m_deafvalapp"
