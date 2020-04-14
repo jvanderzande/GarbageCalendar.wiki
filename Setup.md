@@ -9,7 +9,7 @@
 1. ### Install scripts
    Download the main script **"script_time_garbagecalendar.lua"** and the directory **"garbagecalendar"**, including all the files in it, and store them in the **"domoticz/scripts/lua"** directory.<br>
 1. ### Create personal config
-Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"**. This will be the file that contains your personal setup and preferences, which will make it easy in the future to upgrade the scripts from Github without loosing your personal configuration settings.<br>
+   Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"**. This will be the file that contains your personal setup and preferences, which will make it easy in the future to upgrade the scripts from Github without loosing your personal configuration settings.<br>
 1. ### Update personal config
    Edit the following information in file **"garbagecalendarconfig.lua"**:
     1. #### Domoticz & Address information:
@@ -162,7 +162,7 @@ Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_
 
         ![ShowSinglePerType = true](domotextdevice_ShowSinglePerType_true.png)
 
-    1. #### Generate ICS files
+    1. #### Generate ICS file
        Optionally enable the generation of an ics calendar file:
        ```
        -- Configuration for the generation of an ics file:
