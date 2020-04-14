@@ -19,6 +19,7 @@
                         -- *m_ximmio: Specify the companycode. (See m_ximmio.lua on how to find this code).
        Street=''        -- Street name Only needed for: m_ophaalkalender-be
        ```
+
        **Required information per module:** (R=Required/O=Optional)
        |Module|Zipcode|Housenr|Housenrsuf|Hostname|Street|
        | --- | :---: | :---: | :---: | :---: | :---: |
@@ -32,8 +33,6 @@
        |m_Westland|R|R|O|||
        |m_ximmio|R|R|O|R*||
        |m_zuidlimburg|R|R|O|||
-
-
 
     1. choose one of these modules by removing the "--" in front of the modulename. eg for "mijnafvalwijzer":
        ```
@@ -121,7 +120,7 @@
        --    tdesc = Use the description available in the table text field
        textformat = "wd dd mmm - tdesc"
        ```
-    1. Define/update the weekday, short abbreviation to be shown in the text device. see previous topic:
+    1. Optionally Define/update the weekday, short abbreviation to be shown in the text device. see previous topic:
        ```
        -- Date/day info:
        daysoftheweek={"zon","maa","din","woe","don","vri","zat"}
@@ -148,7 +147,19 @@
        ![ShowSinglePerType = false](domotextdevice_ShowSinglePerType_false.png)
        ***ShowSinglePerType = true***
        ![ShowSinglePerType = true](domotextdevice_ShowSinglePerType_true.png)
-
+       ------------------------------------------------------------------------------------------------------------------------------------
+    1. Optionally enable the generation of an ics calendar file:
+       ```
+       -- Configuration for the generation of an ics file:
+       -- IcalDesc:
+       --   @GARBAGETYPE@ ==> Will be replaced by the GarbageType definion from the WebSite
+       --   @GARBAGETEXT@ ==> Will be replaced by the text from garbagetype_cfg[].text field
+       IcalEnable = false               -- false/true: When true, a garbagecalendar_Modulename.ics will be created in the datafilepath which can be used in a calendar application.
+       IcalTitle = "GarbageCalendar"   -- title of the calendar
+       IcalDesc = "@GARBAGETEXT@ wordt opgehaald."   -- text for the events in the calendar
+       IcalEvents = 10                 -- max number of upcomming events to save to icalfile, but could be less when less events are provided by the website.
+       IcalNotify = 12                 -- Notification Time in hours before event. 0=no notification
+       ```       
 1. You should be ready to go now. Ensure you reset the mydebug to: <br>
    **"mydebug = false  -- (true/false)"** <br>
    to avoid a lot of messages in the Domoticz log.

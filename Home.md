@@ -8,9 +8,10 @@ The main changes are:
   * It has a single main script called **"script_time_garbagecalendar.lua"**
   * Subdirectory **"garbagecalendar"** contains all available modules for the supported municipality websites and your personal configuration file **"garbagecalendarconfig.lua"**.
   * The selected module scripts is ran one time per day in the background to get the website data and save that to a datafile.
-  * This Data file is used by the mainscript at the requested times. 
+  * This Data file is used by the mainscript at the requested times.
   * No hanging Domoticz event system, generating a "longer than 10 seconds" error when the website is unresponsive, as the Webupdate is running in the background in its own process.
   * The script has much more error checking and standard logging to make problem solving much simpler.
+  * The main script can optionally create an ics calendar file which can be used by a calendar application.
 
 #### Available topics:
   * [How does it all work](Process)
