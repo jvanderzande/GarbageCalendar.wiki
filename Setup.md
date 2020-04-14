@@ -145,11 +145,14 @@
        ```
 
        ***ShowSinglePerType = false***
-       ![ShowSinglePerType = false](domotextdevice_ShowSinglePerType_false.png)
+       
+        ![ShowSinglePerType = false](domotextdevice_ShowSinglePerType_false.png)
 
        ***ShowSinglePerType = true***
-       ![ShowSinglePerType = true](domotextdevice_ShowSinglePerType_true.png)
-       ------------------------------------------------------------------------------------------------------------------------------------
+        
+        ![ShowSinglePerType = true](domotextdevice_ShowSinglePerType_true.png)
+       
+    ------------------------------------------------------------------------------------------------------------------------------------
     1. Optionally enable the generation of an ics calendar file:
        ```
        -- Configuration for the generation of an ics file:
