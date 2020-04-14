@@ -145,6 +145,7 @@
        ```
        ***ShowSinglePerType = false***
        ![ShowSinglePerType = false](domotextdevice_ShowSinglePerType_false.png)
+
        ***ShowSinglePerType = true***
        ![ShowSinglePerType = true](domotextdevice_ShowSinglePerType_true.png)
        ------------------------------------------------------------------------------------------------------------------------------------
