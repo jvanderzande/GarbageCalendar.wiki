@@ -143,6 +143,7 @@
        Grijze bak  - 28-02-2020
        Blauwe bak  - 29-02-2020
        ```
+
        ***ShowSinglePerType = false***
        ![ShowSinglePerType = false](domotextdevice_ShowSinglePerType_false.png)
 
