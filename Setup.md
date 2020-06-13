@@ -41,7 +41,7 @@
 
     1. #### Modules
     choose one of these modules by removing the "--" in front of the modulename. eg for "mijnafvalwijzer":
-       ```
+       
        --websitemodule = "m_deafvalapp"
        --websitemodule = "m_goeree-overflakkee"
        websitemodule = "m_mijnafvalwijzer"
@@ -53,7 +53,7 @@
        --websitemodule = "m_westland"
        --websitemodule = "m_ximmio"
        --websitemodule = "m_zuidlimburg"
-       ```
+
     1. #### directories to used
        Specify the appropriate directories (Raspberry Pi example):
        ```
