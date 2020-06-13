@@ -34,6 +34,7 @@
        |m_ophaalkalender|R|R|O||R|
        |m_opzet|R|R|O|R||
        |m_opzet_api|R|R|O|R||
+       |m_rova_api|R|R|O|||
        |m_Westland|R|R|O|||
        |m_ximmio|R|R|O|R*||
        |m_zuidlimburg|R|R|O|||
@@ -48,6 +49,7 @@
        --websitemodule = "m_ophaalkalender-be"
        --websitemodule = "m_opzet"
        --websitemodule = "m_opzet_api"
+       --websitemodule = "m_rova_api"
        --websitemodule = "m_westland"
        --websitemodule = "m_ximmio"
        --websitemodule = "m_zuidlimburg"
