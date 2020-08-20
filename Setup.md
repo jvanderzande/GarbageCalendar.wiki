@@ -21,7 +21,7 @@
        Housenrsuf = ''  -- Your housnr suffix  (a/b/c  etc)
        Hostname = ''    -- m_opzet & m_opzet_api: Specify the hostname of your website.
                         -- *m_ximmio: Specify the companycode. (See m_ximmio.lua on how to find this code).
-       Street=''        -- Street name Only needed for: m_ophaalkalender-be
+       Street=''        -- Street name Only needed for: m_recycleapp
        ```
 
        **Required information per module:** (R=Required/O=Optional)
@@ -31,7 +31,7 @@
        |m_Goeree|R|R|O|||
        |m_mijnafvalwijzer|R|R|O|||
        |m_Montferland|R|R|O|||
-       |m_ophaalkalender|R|R|O||R|
+       |m_recycleapp|R|R|O||R|
        |m_opzet|R|R|O|R||
        |m_opzet_api|R|R|O|R||
        |m_rova_api|R|R|O|||
@@ -41,12 +41,12 @@
 
     1. #### Modules
     choose one of these modules by removing the "--" in front of the modulename. eg for "mijnafvalwijzer":
-       
+
        --websitemodule = "m_deafvalapp"
        --websitemodule = "m_goeree-overflakkee"
        websitemodule = "m_mijnafvalwijzer"
        --websitemodule = "m_montferland"
-       --websitemodule = "m_ophaalkalender-be"
+       --websitemodule = "m_recycleapp"
        --websitemodule = "m_opzet"
        --websitemodule = "m_opzet_api"
        --websitemodule = "m_rova_api"

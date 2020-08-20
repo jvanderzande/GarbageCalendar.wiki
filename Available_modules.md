@@ -19,8 +19,8 @@ The <b>m_opzet.lua</b> module script is a generic screen scraping script for all
 check their website for supported municipalities: http://www.opzet.nl/afvalkalender_digitaal or check the afvalkalender of your municipality and check whether it refers at the bottom of the page to "Ontwerp & techniek: Opzet".<br>
 The <b>m_opzet_api.lua</b> script is created for those municipalities that use OPZET but do not support the screen scraping (m_opzet.lua) version on their website.
 
-## m_ophaalkalender-be
-This script is for the site www.ophaalkalender.be for the municipalities supported by https://www.fostplus.be
+## m_recycleapp
+This script is for the site recycleapp.be (use to be www.ophaalkalender.be) for the municipalities supported by https://www.fostplus.be
 
 ## m_rova_api
 This script is for the site www.rova.nl for the municipalities supported by Rova like: Amersfoort, Bovenveld, Raalte, Steenwijk, Winterswijk and Zwolle.
