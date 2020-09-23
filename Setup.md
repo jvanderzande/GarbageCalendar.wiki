@@ -5,7 +5,7 @@
 
 # Setup
 1. ### Domoticz
-   Create a Dummy Text Sensor in Domoticz and remember the name you gave it. eg "Container"  
+   Create a Dummy Text Sensor in Domoticz and remember the name you gave it. eg "Container"
 1. ### Install scripts
    Download the main script **"script_time_garbagecalendar.lua"** and the directory **"garbagecalendar"**, including all the files in it, and store them in the **"domoticz/scripts/lua"** directory.<br>
 1. ### Create personal config
@@ -32,6 +32,7 @@
        |m_mijnafvalwijzer|R|R|O|||
        |m_Montferland|R|R|O|||
        |m_recycleapp|R|R|O||R|
+       |m_omrin|R|R|O|||
        |m_opzet|R|R|O|R||
        |m_opzet_api|R|R|O|R||
        |m_rova_api|R|R|O|||
@@ -47,12 +48,15 @@
        websitemodule = "m_mijnafvalwijzer"
        --websitemodule = "m_montferland"
        --websitemodule = "m_recycleapp"
+       --websitemodule = "m_omrin"
        --websitemodule = "m_opzet"
        --websitemodule = "m_opzet_api"
        --websitemodule = "m_rova_api"
        --websitemodule = "m_westland"
        --websitemodule = "m_ximmio"
        --websitemodule = "m_zuidlimburg"
+	   ----Special module read heading in the file for details
+	   --websitemodule = "m_csv_file"
 
     1. #### directories to used
        Specify the appropriate directories (Raspberry Pi example):
@@ -179,7 +183,7 @@
        IcalDesc = "@GARBAGETEXT@ wordt opgehaald."   -- text for the events in the calendar
        IcalEvents = 10                 -- max number of upcomming events to save to icalfile, but could be less when less events are provided by the website.
        IcalNotify = 12                 -- Notification Time in hours before event. 0=no notification
-       ```       
+       ```
 1. ### We're done
    You should be ready to go now. Ensure you reset the mydebug to: <br>
    **"mydebug = false  -- (true/false)"** <br>
