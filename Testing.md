@@ -1,4 +1,4 @@
-# Testing
+# Testing / Debugging
 
 In case you have issues with your setup you can do the following steps to check for errors:
 
