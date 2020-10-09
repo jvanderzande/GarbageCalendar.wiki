@@ -10,7 +10,15 @@ In case you have issues with your setup you can do the following steps to check 
 
    In case any of these is missing:
     * Check your access and directory name in case the files do not exist.
+    * Set any/all of these debugging options to true to test the specified part of the logic:
+      ```
+      -- Switch on mydebug in case of issues and initially and check the domoticz log for any issues or missing
+      mydebug      = false      -- (true/false) -- run the script as it normally does when any of the scheduled times is the current time
+      testdataload = false      -- (true/false) -- run the web update module with each run for testing/debugging purposes
+      testnotification = false  -- (true/false) -- this will trigger a test notification for the first record for testing the notification system
+      ```
     * Set variable **"mydebug = true  -- (true/false)"** and rerun the script. Then check again for these files.
+    * Set variable **"mydebug = true  -- (true/false)"** and rerun the script. Then check again for these files.    
     * Check the **garbage_run_modulename.log**, **garbage_run_update_modulename.log** and domoticz log for any errors in case they still don't exist.
 1. When these files exist then check the content of **garbage_web_modulename.log** for any errors.
   Also check  **garbage.data** for valid table information looking like this format:
