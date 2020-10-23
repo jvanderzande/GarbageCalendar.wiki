@@ -5,9 +5,9 @@
 
 # Setup
 1. ### Domoticz
-   Create a Dummy Text Sensor in Domoticz and remember the name you gave it. eg "Container"
+   In the hardware section of Domoticz; create Dummy and within the Dummy create a virtual Text sensor and remember the name you gave this virtual Text sensor. eg "Container".
 1. ### Install scripts
-   Download the main script **"script_time_garbagecalendar.lua"** and the directory **"garbagecalendar"**, including all the files in it, and store them in the **"domoticz/scripts/lua"** directory.<br>
+   [foo]<https://github.com/jvanderzande/GarbageCalendar/archive/master.zip>Download the main script **"script_time_garbagecalendar.lua"** and the directory **"garbagecalendar"**[/foo], including all the files in it, and store them in the **"domoticz/scripts/lua"** directory.<br>
 1. ### Create personal config
    Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"**. This will be the file that contains your personal setup and preferences, which will make it easy in the future to upgrade the scripts from Github without loosing your personal configuration settings.<br>
 1. ### Update personal config
