@@ -17,12 +17,12 @@
    Edit the following information in file **"garbagecalendarconfig.lua"**:
     1. #### Domoticz & Address information:
        ```
-       myGarbageDevice = 'Container'      -- The Text devicename in Domoticz
-       ShowNextEvents = 3                 -- indicate the next x events to show in the TEXT Sensor in Domoticz
-       Zipcode = ''     -- Your zipcode
-       Housenr = ''     -- Your housnr
-       Housenrsuf = ''  -- Your housnr suffix  (a/b/c  etc)
-       Hostname = ''    -- m_opzet & m_opzet_api: Specify the hostname of your website.
+       myGarbageDevice = ''      -- The Text devicename in Domoticz. eg 'Container'
+       ShowNextEvents = 3        -- indicate the next x events to show in the TEXT Sensor in Domoticz
+       Zipcode = ''     -- Your zipcode  eg '1234AB'
+       Housenr = ''     -- Your housnr. eg '99'
+       Housenrsuf = ''  -- Your housnr suffix  ('a', 'b'  etc)
+       Hostname = ''    -- m_opzet & m_opzet_api: Specify the hostname of your website. eg 'inzamelkalender.hvcgroep.nl'
                         -- *m_ximmio: Specify the companycode. (See m_ximmio.lua on how to find this code).
        Street=''        -- Street name Only needed for: m_recycleapp
        ```
