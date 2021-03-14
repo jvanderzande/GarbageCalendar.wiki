@@ -71,11 +71,11 @@
     1. #### Notifications
        To allow for notifications you need to define a line for each garbage type returned by the webrequest. To determine what these garbagetypes should be, you simply run the script the first time with variable **"mydebug = true  -- (true/false)"**. This will always process the datafile and tell you about the missing garbage types in the domoticz log like this:
        ```
-       @GarbageCal(m_mijnafvalwijzer): #### -- start -- Add these records to local garbagetype_cfg = {
-         ["pmd"]                              ={hour=19,min=22,daysbefore=1,reminder=0,text="pmd"},
-         ["gft"]                              ={hour=19,min=22,daysbefore=1,reminder=0,text="gft"},
-         ["papier"]                           ={hour=19,min=22,daysbefore=1,reminder=0,text="papier"},
-       @GarbageCal(m_mijnafvalwijzer): #### -- end ----------------------------
+       13:45:00 MainScript: #!# -- start -- Add these records into the garbagetype_cfg table and adapt the schedule and text info to your needs :
+          ["green"]                            ={hour=19,min=02,daysbefore=1,reminder=0,text="Groene bak"},
+          ["paper"]                            ={hour=19,min=02,daysbefore=1,reminder=0,text="Papier"},
+          ["grey"]                             ={hour=19,min=02,daysbefore=1,reminder=0,text="Restafval"},
+       13:45:00 MainScript: #!# -- end ----------------------------
        ```
        So you simply copy and paste those (3) lines from the log into the below section of **"garbagecalendarconfig.lua"** and update the text field to de description you like to see in the Domoticz text device and the hour & min fields to the time you like to get a notification:
        ```
