@@ -3,11 +3,11 @@
 In case you have issues with your setup you can do the following steps described below. When you still can't figure out the issue you have, you can also zip up the below defined **log & data** files and your **garbagecalendarconfig.lua** file and Email them to my GitHub Email address so I can check what is happening. :) 
 
 1. ### Check first your logfiles.
-   Check these files exist in the directory your defined in garbagecalendarconfig.lua in variable **datafilepath** whether they exist and/or contain errors:  
-   * **garbage.data** => the file containing the result of the webupdate process by the module.
-   * **garbage_run_modulename.log** => log of the last time the script was ran
-   * **garbage_run_update_modulename.log** => log of the last time the script ran the update process
-   * **garbage_web_modulename.log** => log of the backgroung webupdate process.
+   * Check these files exist in the directory your defined in garbagecalendarconfig.lua in variable **datafilepath** whether they exist and/or contain errors:  
+     * **garbage.data** => the file containing the result of the webupdate process by the module.
+     * **garbage_run_modulename.log** => log of the last time the script was ran
+     * **garbage_run_update_modulename.log** => log of the last time the script ran the update process
+     * **garbage_web_modulename.log** => log of the backgroung webupdate process.
 
    * In case any of these is missing:
      * Check the **domoticz log**, **garbage_run_modulename.log** and **garbage_run_update_modulename.log**  for any errors.
