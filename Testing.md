@@ -1,8 +1,9 @@
 # Testing / Debugging
 
-In case you have issues with your setup you can do the following steps to check for errors:
+In case you have issues with your setup you can do the following steps described below. When you still can't figure out the issue you have, you can also zip up the below defined **log & data** files and your **garbagecalendarconfig.lua** file and Email them to my GitHub Email address so I can check what is happening. :) 
 
-1. ### Check first whether these files exist in the directory your defined in garbagecalendarconfig.lua in variable **datafilepath**:  
+1. ### Check first your logfiles.
+   Check these files exist in the directory your defined in garbagecalendarconfig.lua in variable **datafilepath** whether they exist and/or contain errors:  
    * **garbage.data** => the file containing the result of the webupdate process by the module.
    * **garbage_run_modulename.log** => log of the last time the script was ran
    * **garbage_run_update_modulename.log** => log of the last time the script ran the update process
@@ -40,7 +41,7 @@ In case you have issues with your setup you can do the following steps to check 
      },
      }
      ```
-
+     
 1. ### Raspberry PI with Debian Buster+
    The default for tls is changed to TLSv1.2 which could give some issue on some sites not supporting this version yet. In case there is an issue retrieving the data for your GarbageCalender you could try updating file **/etc/ssl/openssl.cnf** to:
    ```
