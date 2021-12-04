@@ -2,24 +2,23 @@
 
 In case you have issues with your setup you can do the following steps to check for errors:
 
-1. ### Check if whether these files exist in the directory your defined in garbagecalendarconfig.lua in variable **datafilepath**:  
+1. ### Check first whether these files exist in the directory your defined in garbagecalendarconfig.lua in variable **datafilepath**:  
    * **garbage.data** => the file containing the result of the webupdate process by the module.
    * **garbage_run_modulename.log** => log of the last time the script was ran
    * **garbage_run_update_modulename.log** => log of the last time the script ran the update process
    * **garbage_web_modulename.log** => log of the backgroung webupdate process.
 
-   In case any of these is missing:
-    * Check your access and directory name in case the files do not exist.
-    * Set any/all of these debugging options to true to test the specified part of the logic:
+   * In case any of these is missing:
+     * Check the **domoticz log**, **garbage_run_modulename.log** and **garbage_run_update_modulename.log**  for any errors.
+     * Check your directory name and the security/access for this directory, in case the files do not exist.
+     * Set any/all of these debugging options to true to test the specified part of the logic:
       ```
       -- Switch on mydebug in case of issues and initially and check the domoticz log for any issues or missing
       mydebug      = false      -- (true/false) -- run the script as it normally does when any of the scheduled times is the current time
       testdataload = false      -- (true/false) -- run the web update module with each run for testing/debugging purposes
       testnotification = false  -- (true/false) -- this will trigger a test notification for the first record for testing the notification system
       ```
-    * Check the **garbage_run_modulename.log**, **garbage_run_update_modulename.log** and domoticz log for any errors in case they still don't exist.
-1. ### When these files exist then check the content of **garbage_web_modulename.log** for any errors.
-  Also check  **garbage.data** for valid table information looking like this format:
+     * Also check  **garbage.data** for valid table information looking like this format:
      ```
      return {
      -- Table: {1}
@@ -40,8 +39,8 @@ In case you have issues with your setup you can do the following steps to check 
         ["garbagedate"]="2020-02-13",
      },
      }
-
      ```
+
 1. ### Raspberry PI with Debian Buster+
    The default for tls is changed to TLSv1.2 which could give some issue on some sites not supporting this version yet. In case there is an issue retrieving the data for your GarbageCalender you could try updating file **/etc/ssl/openssl.cnf** to:
    ```
