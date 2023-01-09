@@ -4,6 +4,7 @@
 This is a project to retrieve the Garbage calendar information for your home address by means of  a Domoticz time script which will update a Domoticz TEXT device and optionally send you a notification at the specified time(s) 0-x days before the event.<br>
 This repository is a replacement for the initial repository I started: https://github.com/jvanderzande/mijnafvalwijzer.<br>
 The main changes are:
+
   * This repository is modular making it easier to maintain and add new website modules for other municipalities.
   * It has a single main script called **"script_time_garbagecalendar.lua"**
   * Subdirectory **"garbagecalendar"** contains all available modules for the supported municipality websites and your personal configuration file **"garbagecalendarconfig.lua"**.
@@ -22,12 +23,8 @@ The main changes are:
 **============================================**
 
 **Development**
-[Main](wiki/development)  
-[Main](wiki/development/)  
-[Main](wiki/development/home)
-[Main](wiki/development/home.md)  
-
-[How does it work](wiki/development/Process)  
-[Modules available](wiki/development/Available_modules)  
-[Setup steps](wiki/development/Setup)  
-[Testing/debugging](wiki/development/Testing)  
+* [Main](x_Home)  
+* [How does it work](x_Process)  
+* [Modules available](x_Available_modules)  
+* [Setup steps](x_Setup)  
+* [Testing/debugging](x_Testing)  
