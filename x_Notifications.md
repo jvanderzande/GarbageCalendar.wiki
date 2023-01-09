@@ -6,27 +6,21 @@ config notification script
    Edit the following information in file **"garbagecalendarconfig.lua"**:
 
    1. #### Update garbagecalendarconfig.lua:
+      Add/update the following line in your config file: garbagecalendarconfig.lua to define variable **EventNotificationscript**
 
       ```lua
-      -- Specify personal notification event script located in GarbageCalendar directory
+      -- Specify personal notification script/command eg:  lua sendmessage.lua "@TEXT@"  (where @TEXT@ will be replaced by the notification text.)
+      --Notificationscript = ''
+
+      -- Specify personal notification event script
       -- This example is provided and will work in DzVents and regular Lua Time Events
+      -- Specify personal notification script event eg: my_event_script.lua  (This needs to be placed in the GarbageCalendar directory together with the modules)
       EventNotificationscript = 'notification_event_script.lua'
       ```
 
-   2. #### Available variables that can be used in the scriptcode:
+   2. #### Edit the "notification_event_script.lua" scipt:
 
-      ```lua
-      Notify_type     = GarbageType as defined as key in "garbagetype_cfg" and coming from the internet.
-      Notify_text     = Formed text sentence using the settings from the "notificationtext" field
-      Notify_date     = Formatted notification date using the config variable "notificationdate"
-      Notify_mtitle   = Formatted Title sentence using the settings from the "notificationtitle" field
-      Notify_mtext    = Description from "garbagetype_cfg" "text" field
-      Notify_reminder = Formatted content for the config variable "notificationreminder"
-      ```
-
-   3. #### Edit the "notification_event_script.lua" scipt:
-
-      This script currently contains an example to swithc an RGB lamp on for xx seconds and set the color depending on the garbagetype. The actions are by default disabled and the script return's always on line 15 without performing any action.
+      This example script currently contains an example to swithc an RGB lamp on for xx seconds and set the color depending on the garbagetype. The actions are by default disabled and the script return's always on line 15 without performing any action.
       To active the script just comment or remove line 15!
       It contains both the logic when ran in DzVents or as regular LUA Time Event.
 
