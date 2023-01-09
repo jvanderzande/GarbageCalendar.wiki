@@ -239,9 +239,9 @@
 5. ### We're done
 
    You should be ready to go now. Ensure you reset the mydebug to:  
-   **"mydebug = false  -- (true/false)"**  
-   **testdataload = false -- (true/false)**
-   **testnotification = false -- (true/false)**
-   
+   **mydebug = false  -- (true/false)**  
+   **testdataload = false -- (true/false)**  
+   **testnotification = false -- (true/false)**  
+
    to avoid a lot of messages in the Domoticz log.
    check the [testing](x_testing) page in case you need to test/debug your installation.
