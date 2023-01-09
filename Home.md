@@ -22,14 +22,12 @@ The main changes are:
 **============================================**
 
 **Development**
-### [Main](wiki/development/Home)  
-### [How does it work](wiki/development/Process)  
-### [Modules available](wiki/development/Available_modules)  
-### [Setup steps](wiki/development/Setup)  
-### [Testing/debugging](wiki/development/Testing)  
+[Main](wiki/development)  
+[Main](wiki/development/)  
+[Main](wiki/development/home)
+[Main](wiki/development/home.md)  
 
-### [Main](development/Home)  
-### [How does it work](development/Process)  
-### [Modules available](development/Available_modules)  
-### [Setup steps](development/Setup)  
-### [Testing/debugging](development/Testing)  
+[How does it work](wiki/development/Process)  
+[Modules available](wiki/development/Available_modules)  
+[Setup steps](wiki/development/Setup)  
+[Testing/debugging](wiki/development/Testing)  
