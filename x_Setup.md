@@ -73,16 +73,7 @@
       --websitemodule = "m_csv_file"
       ```
 
-   3. #### directories to used
-
-      Specify the appropriate directories (Raspberry Pi example):
-
-      ```lua
-      datafilepath     = '/var/tmp'                          -- specify the directory where the garbagecalendar_modulesname.data & garbagecalendar.log will be stored
-      domoticzjsonpath = '/home/pi/domoticz/scripts/lua'      -- specify the path to Domoticz where the JSON.lua file can be found
-      ```
-
-   4. #### Notifications and devicetext
+   3. #### Notifications and devicetext
 
       To allow for notifications and alternative text in the domoticz device, you need to define a line for each garbage type returned by the webrequest. To determine what these garbagetypes should be, you simply run the script the first time with variable **"mydebug = true  -- (true/false)"**. This will always process the datafile and tell you about the missing garbage types in the domoticz log like this:
 
@@ -158,7 +149,7 @@
       --~ notificationdate     = 'wd dd mmmm yyyy'      -- Options are the same as available for textformat date options
       ```
 
-   5. #### Format text for Domoticz device
+   4. #### Format text for Domoticz device
 
       Optionally updated the default text format for the Domoticz text device in this section::
 
@@ -180,7 +171,7 @@
       textformat = "wd dd mmm - tdesc"
       ```
 
-   6. #### Standard conversion tables
+   5. #### Standard conversion tables
 
       Optionally Define/update the weekday, short abbreviation to be shown in the text device. see previous topic:
 
@@ -192,7 +183,7 @@
       LongMonth={"januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"}
       ```
 
-   7. #### upcoming events to shown
+   6. #### upcoming events to shown
 
       Optionally define whether you like to see the upcoming event including duplicate garbage types or the next x events of unique garbage type events:
 
@@ -220,7 +211,7 @@
 
       ![ShowSinglePerType = true](domotextdevice_ShowSinglePerType_true.png)
 
-   8. #### Generate ICS file
+   7. #### Generate ICS file
 
       Optionally enable the generation of an ics calendar file:
 
