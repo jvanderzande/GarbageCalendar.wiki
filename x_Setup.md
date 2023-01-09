@@ -1,22 +1,32 @@
 # Prerequisites
+
   * ***lua*** must be installed which can be checked by running the following command: ***lua -v***  
       Install lua52 in case it isn't installed yet.
   * ***curl*** must be installed which can be checked by running the following command: ***curl --version***  
 
 # Setup
+
 1. ### Domoticz
+
    In the hardware section of Domoticz; create Dummy and within the Dummy create a virtual Text sensor and remember the name you gave this virtual Text sensor. eg "Container".
-1. ### Install scripts
+
+2. ### Install scripts
+
    Download [the project zipfile](https://github.com/jvanderzande/GarbageCalendar/archive/master.zip)
     and unzip the main script **"script_time_garbagecalendar.lua"** and **"garbagecalendar"** directory **one** of these 2 directories:
    * ### **"domoticz/scripts/lua"** directory to use the standard LUA event system.
    -or-
    * ### **"domoticz/scripts/dzvents/scripts"** directory in case you want to run the script with **DzVents**  
-2. ### Create personal config
+
+3. ### Create personal config
+
    Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"** to create your personal config file.
    **"garbagecalendarconfig.lua"** will contain your personal setup and preferences used by the process. This file isn't updated when you upgrade the scripts from Github, so you will have to do this manually in case of changes/additions.
-3. ### Update your personal configuration
+
+4. ### Update your personal configuration
+
    Edit the following information in file **"garbagecalendarconfig.lua"**:
+
    1. #### Domoticz & Address information:
 
       ```lua
@@ -45,6 +55,7 @@
       |m_zuidlimburg|R|R|O|||
 
    2. #### Modules
+
       choose one of these modules by removing the "--" in front of the modulename. eg for "mijnafvalwijzer":
 
       ```lua
@@ -63,6 +74,7 @@
       ```
 
    3. #### directories to used
+
       Specify the appropriate directories (Raspberry Pi example):
 
       ```lua
@@ -224,11 +236,12 @@
       IcalNotify = 12                -- Notification Time in hours before event. 0=no notification
       ```
 
-4. ### We're done
+5. ### We're done
+
    You should be ready to go now. Ensure you reset the mydebug to:  
    **"mydebug = false  -- (true/false)"**  
    **testdataload = false -- (true/false)**
    **testnotification = false -- (true/false)**
    
    to avoid a lot of messages in the Domoticz log.
-   check the [testing](testing) page in case you need to test/debug your installation.
+   check the [testing](x_testing) page in case you need to test/debug your installation.

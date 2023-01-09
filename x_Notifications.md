@@ -248,4 +248,4 @@ config notification script
    **"mydebug = false  -- (true/false)"**  
    **testnotification = false -- (true/false)**  
    to avoid a lot of messages in the Domoticz log.  
-   check the [testing](testing) page in case you need to test/debug your installation.
+   check the [testing](x_testing) page in case you need to test/debug your installation.
