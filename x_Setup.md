@@ -75,9 +75,9 @@
 
    3. #### directory to used
    
-       Specify the appropriate directories (Raspberry Pi example):
+       Specify the appropriate directory for data and logs (Raspberry Pi example):
        ```
-       datafilepath     = '/var/tmp'                           -- specify the directory where the garbagecalendar_modulesname.data & garbagecalendar.log will be stored
+       datafilepath = '/var/tmp'       -- specify the directory where the garbagecalendar_modulesname.data & garbagecalendar.log will be stored
        ```
 
 	4.	#### Notifications and devicetext
