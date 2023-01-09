@@ -1,5 +1,5 @@
-### [Main](Home)<br>
-### [How does it work](Process)<br>
-### [Modules available](Available_modules)<br>
-### [Setup steps](Setup)<br>
-### [Testing/debugging](Testing)<br>
+### [Main](Home)  
+### [How does it work](Process)  
+### [Modules available](Available_modules)  
+### [Setup steps](Setup)  
+### [Testing/debugging](Testing)  
