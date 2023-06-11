@@ -24,7 +24,10 @@
    In case you are using the Domoticz Docker container, you simply copy the scripts into container directory:
    * **"/opt/domoticz/config/scripts/lua"** directory to use the standard LUA event system.  
    -or-  
-   * **"/opt/domoticz/scripts/dzvents/scripts"** directory in case you want to run the script with **DzVents**  
+   * **"/opt/domoticz/scripts/dzvents/scripts"** directory in case you want to run the script with **DzVents**
+
+   The data directory will be created in the garbagecalender subdirectory by default, which will contain the logs and retrieved data.  
+   You could also specify your own data directory in the config file as defined in a later step on this page.
 
 3. ### Create personal config
 
