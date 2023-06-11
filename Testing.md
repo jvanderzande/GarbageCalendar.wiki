@@ -8,10 +8,11 @@ When you still can't figure out the issue you have, you can also zip up the belo
      * **garbage_*modulename*.data** => the file containing the result of the webupdate process by the module.
      * **garbage_run_*modulename.log*** => log of the last time the script was ran
      * **garbagecalendar_run__update_*modulename.log*.log** => log of the last time the script ran the update process in foreground
-     * **garbagecalendar_run_webupdate_*modulename.log*.log** => log of the background webupdate process.
+     * **garbagecalendar_run_webupdate_background_*modulename.log*.log** => log of the background webupdate process.
+     * **garbagecalendar_run_webupdate_*modulename.log*.log** => log of foreground process that shelled the background webupdate process.
 
    * In case any of these is missing:
-     * Check the **domoticz log**, **garbage_run_*modulename.log*.log** and **garbagecalendar_run__update_*modulename.log*.log**  for any errors.
+     * Check the **domoticz log**, **garbage_run*.logs** for any errors.
      * Check your directory name and the security/access for this directory, in case the files do not exist.
      * Set any/all of these debugging options to true to test the specified part of the logic:
 

@@ -35,17 +35,17 @@
 
    Edit the following information in file **"garbagecalendarconfig.lua"**:
 
-   * #### Domoticz & Address information:
+   * #### Domoticz & Address information
 
       ```lua
       -- Specify your information here as needed for your needs
       myGarbageDevice = '' -- The Text devicename in Domoticz. eg 'Container'
-      Zipcode = '' 			-- Your zipcode  eg '1234AB'
-      Housenr = '' 			-- Your housnr. eg '99'
-      Housenrsuf = '' 		-- Your housnr suffix  ('a', 'b'  etc)
-      Hostname = '' 			-- m_opzet & m_opzet_api: Specify the hostname of your website. eg 'inzamelkalender.hvcgroep.nl'
-      Street = '' 			-- Street name Only needed for: m_recycleapp
-      Companycode = ''		-- m_ximmio Companycode. (See m_ximmio.lua file for how to find this code).
+      Zipcode = ''         -- Your zipcode  eg '1234AB'
+      Housenr = ''         -- Your housnr. eg '99'
+      Housenrsuf = ''      -- Your housnr suffix  ('a', 'b'  etc)
+      Hostname = ''        -- m_opzet & m_opzet_api: Specify the hostname of your website. eg 'inzamelkalender.hvcgroep.nl'
+      Street = ''          -- Street name Only needed for: m_recycleapp
+      Companycode = ''     -- m_ximmio Companycode. (See m_ximmio.lua file for how to find this code).
       ```
 
       **Required information per module:** (R=Required/O=Optional)
@@ -54,10 +54,10 @@
       |m_deafvalapp |R|R|O|||
       |m_mijnafvalwijzer|R|R|O|||
       |m_Montferland|R|R|O|||
-      |m_recycleapp|R|R|O||R|
       |m_omrin|R|R|O|||
       |m_opzet|R|R|O|R||
       |m_opzet_api|R|R|O|R||
+      |m_recycleapp-be|R|R|O||R|
       |m_rova_api|R|R|O|||
       |m_ximmio|R|R|O|||R|
       |m_zuidlimburg|R|R|O|||
@@ -69,11 +69,13 @@
       ```lua
       --websitemodule = "m_deafvalapp"
       websitemodule = "m_mijnafvalwijzer"
+      --websitemodule = "m_mijnafvalwijzer_api"
       --websitemodule = "m_montferland"
       --websitemodule = "m_recycleapp"
       --websitemodule = "m_omrin"
       --websitemodule = "m_opzet"
       --websitemodule = "m_opzet_api"
+      --websitemodule = "m_recycleapp-be"
       --websitemodule = "m_rova_api"
       --websitemodule = "m_ximmio"
       --websitemodule = "m_zuidlimburg"
@@ -259,7 +261,7 @@
 
    You should be ready to go now. Ensure you reset the mydebug to:  
    -- run the script as it normally does when any of the scheduled times is the current time  
-   **mydebug = false** 
+   **mydebug = false**
    -- run the web update module in the foreground with each run for debugging.  
    **testdataload = false**  
    -- run the web update module in the background with each run for debugging. (testdataload takes presedent)  
