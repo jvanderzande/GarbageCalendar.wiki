@@ -12,7 +12,7 @@ When you still can't figure out the issue you have, you can also zip up the belo
      * **garbagecalendar_*\*modulename\**_run_webupdate.log** => log of foreground process that shelled the background webupdate process.
 
    * In case any of these is missing:
-     * Check the **domoticz log**, **garbage_*_run.logs** for any errors.
+     * Check the **domoticz log** for any errors.
      * Check your directory name and the security/access for this directory, in case the files do not exist.
      * Set any/all of these debugging options to true to test the specified part of the logic:
 
@@ -61,7 +61,9 @@ When you still can't figure out the issue you have, you can also zip up the belo
 
    .. and reboot the system to activate this setting.
 
-3. ### When the datafile is available and looking good, then check the **garbagecalendar_*\*modulename\**_run.log** ,  **garbagecalendar_*\*modulename\**_run__update.log** and **Domoticz log** for any messages in case the text devices isn't updated. Normally it should say something like this in case the new text is the same as the current text (Domoticz text device will still be updated so you can see that the script has ran):
+3. ### When the datafile is available and looking good, then check the LOG files in detail
+   
+   **garbagecalendar_*\*modulename\**_run.log** ,  **garbagecalendar_*\*modulename\**_run__update.log** and **Domoticz log** for any messages in case the text devices isn't updated. Normally it should say something like this in case the new text is the same as the current text (Domoticz text device will still be updated so you can see that the script has ran)
 
    ```log
    : ==> found schedule:Plastic, Metalen en Drankkartons: Din 11 feb ; Groente, Fruit en Tuinafval: Don 13 feb ; Plastic, Metalen en Drankkartons: Din 18 feb ;
@@ -88,7 +90,7 @@ When you still can't figure out the issue you have, you can also zip up the belo
    : Error: Couldn't get the current data of Domoticz text device: Container
    ```
 
-4. ### Notification issues:
+4. ### Notification issues
 
    1. Ensure a record for each garbagetype is added to the garbagetype_cfg table. The log will contain a Warning section when you are missing any record in this table. (see Setup page section 4.iv)
    2. Ensure you defined an appropriate notification service configured and tested in Domoticz, as defined in Setup paragraph 5.
