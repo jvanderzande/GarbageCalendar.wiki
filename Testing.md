@@ -5,11 +5,11 @@ When you still can't figure out the issue you have, you can also zip up the belo
 
 1. ### Check first your logfiles.
    * Check these files exist in the directory your defined in garbagecalendarconfig.lua in variable **datafilepath** whether they exist and/or contain errors:  
-     * **garbage_*modulename*.data** => the file containing the result of the webupdate process by the module.
-     * **garbage_*modulename*_runlog** => log of the last time the script was ran
-     * **garbagecalendar_*modulename*_run_update.log** => log of the last time the script ran the update process in foreground
-     * **garbagecalendar_*modulename*_run_webupdate_background.log** => log of the background webupdate process.
-     * **garbagecalendar_*modulename*_run_webupdate.log** => log of foreground process that shelled the background webupdate process.
+     * **garbage_*\*modulename\**.data** => the file containing the result of the webupdate process by the module.
+     * **garbage_*\*modulename\**_runlog** => log of the last time the script was ran
+     * **garbagecalendar_*\*modulename\**_run_update.log** => log of the last time the script ran the update process in foreground
+     * **garbagecalendar_*\*modulename\**_run_webupdate_background.log** => log of the background webupdate process.
+     * **garbagecalendar_*\*modulename\**_run_webupdate.log** => log of foreground process that shelled the background webupdate process.
 
    * In case any of these is missing:
      * Check the **domoticz log**, **garbage_*_run.logs** for any errors.
@@ -25,7 +25,7 @@ When you still can't figure out the issue you have, you can also zip up the belo
       testnotification = false   -- trigger a test notification each run for the first record for testing the notification system  
       ```
 
-     * Also check  **garbage.*modulename*data** for valid table information looking like this format:
+     * Also check  **garbage.*\*modulename\**data** for valid table information looking like this format:
 
      ```lua
      return {
@@ -61,7 +61,7 @@ When you still can't figure out the issue you have, you can also zip up the belo
 
    .. and reboot the system to activate this setting.
 
-3. ### When the datafile is available and looking good, then check the **garbage_*modulename*_run.log** ,  **garbagecalendar_*modulename*_run__update.log** and **Domoticz log** for any messages in case the text devices isn't updated. Normally it should say something like this in case the new text is the same as the current text (Domoticz text device will still be updated so you can see that the script has ran):
+3. ### When the datafile is available and looking good, then check the **garbage_*\*modulename\**_run.log** ,  **garbagecalendar_*\*modulename\**_run__update.log** and **Domoticz log** for any messages in case the text devices isn't updated. Normally it should say something like this in case the new text is the same as the current text (Domoticz text device will still be updated so you can see that the script has ran):
 
    ```log
    : ==> found schedule:Plastic, Metalen en Drankkartons: Din 11 feb ; Groente, Fruit en Tuinafval: Don 13 feb ; Plastic, Metalen en Drankkartons: Din 18 feb ;
