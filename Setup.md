@@ -80,8 +80,8 @@
       --websitemodule = "m_opzet"
       --websitemodule = "m_opzet_api"
       --websitemodule = "m_recycleapp-be"
-      --websitemodule = "m_rova_api"
       --websitemodule = "m_rmn_api"
+      --websitemodule = "m_rova_api"
       --websitemodule = "m_ximmio"
       --websitemodule = "m_zuidlimburg"
       ----Special module read heading in the file for details
