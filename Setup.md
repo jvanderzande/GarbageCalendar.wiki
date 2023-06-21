@@ -145,8 +145,8 @@
       ```
 
       The icon="" field is either empty or needs to contain the name of one of the already existing Domoticz Custom Icons or one of the available icon.zip files in the icons directory.
-      You can add your own prefered icons there too and use that name.  
-      Garbage_calendar will look in the icons directory for any missing icons and try to upload it into Domoticz when available.
+      You can add your own prefered icons there too and use that name in icon= config field.
+      Garbage_calendar will look in the **"garbgecalendar/icons"** directory for any missing icons and try to upload it into Domoticz when available.
       The text device icon will be set to the default (0) when there is no icon defined or the defined Icon isn't available in Domoticz. 
 
       Update the Configuration section for the Notification system in case you like to get warned at the defined times in **"garbagetype_cfg"**:
