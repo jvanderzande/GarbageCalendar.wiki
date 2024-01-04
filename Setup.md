@@ -13,7 +13,7 @@
    Create a Dummy Text Sensor in Domoticz and give it an appropriate name: eg "Container".  
    This Text device will be filled with the upcoming garbage collextion schedule.
 
-2. ### Install scripts
+1. ### Install scripts
 
    Download [the project zipfile](https://github.com/jvanderzande/GarbageCalendar/archive/master.zip) 
    and unzip the main script **"script_time_garbagecalendar.lua"** and **"garbagecalendar"** directory **one** of these 2 directories:
@@ -29,7 +29,7 @@
    The data directory will be created in the garbagecalender subdirectory by default, which will contain the logs and retrieved data.  
    You could also specify your own data directory in the config file as defined in a later step on this page.
 
-3. ### Create personal config
+1. ### Create personal config
 
    Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"** to create your personal config file.
    **"garbagecalendarconfig.lua"** will contain your personal setup and preferences used by the process. This file isn't updated when you upgrade the scripts from Github, so you will have to do this manually in case of changes/additions.
@@ -55,18 +55,18 @@
       **Required information per module:** (R=Required/O=Optional)
       |Module|Zipcode|Housenr|Housenrsuf|Hostname|Street|BPName|Companycode**|
       | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-      |m_burgerportaal|R|R|O||R||
+      |m_burgerportaal|R|R|O|||R|
       |m_deafvalapp |R|R|O||||
       |m_mijnafvalwijzer|R|R|O|O|||
       |m_Montferland|R|R|O||||
       |m_omrin|R|R|O||||
       |m_opzet|R|R|O|R|||
       |m_opzet_api|R|R|O|R|||
-      |m_recycleapp-be|R|R|O|||R|
+      |m_recycleapp-be|R|R|O||R||
       |m_ximmio|R|R|O||||R|
       |m_zuidlimburg|R|R|O||||
 
-    * #### Modules
+   * #### Modules
 
       choose one of these modules by removing the "--" in front of the modulename. eg for "mijnafvalwijzer":
 
