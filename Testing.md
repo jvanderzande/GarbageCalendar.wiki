@@ -4,6 +4,7 @@ In case you have issues with your setup you can do the following steps described
 When you still can't figure out the issue you have, you can also zip up the below defined **log & data** files and your **garbagecalendarconfig.lua** file and Email them to my GitHub Email address so I can check what is happening. :) 
 
 1. ### Check first your logfiles.
+   
    * Check these files exist in the directory your defined in garbagecalendarconfig.lua in variable **datafilepath** whether they exist and/or contain errors:  
      * **garbagecalendar_*\*modulename\**.data** => the file containing the result of the webupdate process by the module.
      * **garbagecalendar_*\*modulename\**_runlog** => log of the last time the script was ran

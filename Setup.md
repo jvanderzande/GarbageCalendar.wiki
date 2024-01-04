@@ -48,23 +48,30 @@
       Housenrsuf = ''      -- Your housnr suffix  ('a', 'b'  etc)
       Hostname = ''        -- m_opzet & m_opzet_api: Specify the hostname of your website. eg 'inzamelkalender.hvcgroep.nl'
       Street = ''          -- Street name Only needed for: m_recycleapp
+      BPName = ''          -- Burgerportaal name either: 'assen'/'bar'/'rmn'
       Companycode = ''     -- m_ximmio Companycode. (See m_ximmio.lua file for how to find this code).
       ```
 
       **Required information per module:** (R=Required/O=Optional)
-      |Module|Zipcode|Housenr|Housenrsuf|Hostname|Street|Companycode|
-      | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-      |m_deafvalapp |R|R|O|||
-      |m_mijnafvalwijzer|R|R|O|||
-      |m_Montferland|R|R|O|||
-      |m_omrin|R|R|O|||
-      |m_opzet|R|R|O|R||
-      |m_opzet_api|R|R|O|R||
-      |m_recycleapp-be|R|R|O||R|
-      |m_rmn_api|R|R|O|||
-      |m_rova_api|R|R|O|||
-      |m_ximmio|R|R|O|||R|
-      |m_zuidlimburg|R|R|O|||
+      |Module|Zipcode|Housenr|Housenrsuf|Hostname|Street|BPName|Companycode**|
+      | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+      |m_burgerportaal|R|R|O||R||
+      |m_deafvalapp |R|R|O||||
+      |m_mijnafvalwijzer|R|R|O|O|||
+      |m_Montferland|R|R|O||||
+      |m_omrin|R|R|O||||
+      |m_opzet|R|R|O|R|||
+      |m_opzet_api|R|R|O|R|||
+      |m_recycleapp-be|R|R|O|||R|
+      |m_ximmio|R|R|O||||R|
+      |m_zuidlimburg|R|R|O||||
+
+      **Remarks per module:**
+
+      * **m_burgerportaal**: Options for PBPName are 'assen'/'bar'/'rmn'.
+      * **m_mijnafvalwijzer**: Requires optionnally the Hostname field. Default is **mijnafvalwijzer.nl**, but **Rova** requires this to be **afvalkalender.rova.nl**.
+
+
 
    * #### Modules
 
@@ -80,8 +87,6 @@
       --websitemodule = "m_opzet"
       --websitemodule = "m_opzet_api"
       --websitemodule = "m_recycleapp-be"
-      --websitemodule = "m_rmn_api"
-      --websitemodule = "m_rova_api"
       --websitemodule = "m_ximmio"
       --websitemodule = "m_zuidlimburg"
       ----Special module read heading in the file for details
