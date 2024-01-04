@@ -66,14 +66,7 @@
       |m_ximmio|R|R|O||||R|
       |m_zuidlimburg|R|R|O||||
 
-      **Remarks per module:**
-
-      * **m_burgerportaal**: Options for PBPName are 'assen'/'bar'/'rmn'.
-      * **m_mijnafvalwijzer**: Requires optionnally the Hostname field. Default is **mijnafvalwijzer.nl**, but **Rova** requires this to be **afvalkalender.rova.nl**.
-
-
-
-   * #### Modules
+    * #### Modules
 
       choose one of these modules by removing the "--" in front of the modulename. eg for "mijnafvalwijzer":
 

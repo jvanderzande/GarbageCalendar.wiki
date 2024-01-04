@@ -1,12 +1,17 @@
 # Available Garbage calendar collection modules
 
+## m_burgerportaal
+This script is for the site [21burgerportaal.mendixcloud.com](https://21burgerportaal.mendixcloud.com/) used by: assen, bar, rmn.
+Set the config field PBPName to one of these: 'assen'/'bar'/'rmn'.
+
 ## m_deafvalapp
 This script is for the site deafvalapp.nl for the municipalities Bergeijk, Bladel, Boekel, Boxmeer, Buren, Cuijk, Culemborg,
 Echt-Susteren, Eersel, Geldermalsen, Grave,Helmond, Lingewaal, Maasdriel, Mill en Sint Hubert, Neder-BetuweNeerijnen,
 Oirschot, Reusel-De Mierden, Sint Anthonis, Someren, Son en Breugel, Terneuzen, Tiel, West Maas en Waal, Zaltbommel.
 
 ## m_mijnafvalwijzer & m_mijnafvalwijzer_api
-This script is for the site mijnafvalwijzer.nl and originally based on the idea from this thread/posts by zicht @ http://www.domoticz.com/forum/viewtopic.php?t=17963 and script version by nf999 @ http://www.domoticz.com/forum/viewtopic.php?f=61&t=17963&p=174908#p169637
+This script is for the site mijnafvalwijzer.nl and originally based on the idea from this thread/posts by zicht @ http://www.domoticz.com/forum/viewtopic.php?t=17963 and script version by nf999 @ http://www.domoticz.com/forum/viewtopic.php?f=61&t=17963&p=174908#p169637  
+This script is also used for **Rova**, which requires this in the config: **Hostname = 'afvalkalender.rova.nl'**
 
 ## m_montferland
 This script is for the site www.montferland.afvalwijzer.net used by the municipality Montferland.
@@ -21,9 +26,6 @@ The <b>m_opzet_api.lua</b> script is created for those municipalities that use O
 
 ## m_recycleapp-be
 This script is for the site recycleapp.be (use to be www.ophaalkalender.be) for the municipalities supported by https://www.fostplus.be
-
-## m_rmn_api
-This script is for the site [21burgerportaal.mendixcloud.com](https://21burgerportaal.mendixcloud.com/) for the municipalities supported: Zaanstad, BAR, RMN 
 
 ## m_rova_api
 This script is for the site www.rova.nl for the municipalities supported by Rova like: Amersfoort, Bovenveld, Raalte, Steenwijk, Winterswijk and Zwolle.
