@@ -153,7 +153,7 @@
       NotificationEmailAdress = {'',''}  -- Specify multiple Email Addresses for the notifications. Leave empty to skip email notification
       Notificationsystem = ''           -- Specify notification system eg "telegram/pushover/gcm/http/kodi/lms/nma/prowl/pushalot/pushbullet/pushsafer" leave empty to skip
       Notificationscript = ''      -- Specify personal notification script/command eg:  lua sendmessage.lua "@TEXT@"  (where @TEXT@ will be replaced by the notification text.)
-      Notificationscript = '' -- Script to run in the Domoticz event system when a notificate occures. See example "notification_event_script.lua"
+      EventNotificationscript = '' -- Script to run in the Domoticz event system when a notificate occures. See example "notification_event_script.lua"
       --                                                                                                                     It also supports: @GARBAGETYPE@; @GARBAGEDATE@; @GARBAGETEXT@
       -- Define how the title and bodytext should look
       -- @DAY@         ==> Will be replaced by notificationtoday; notificationtomorrow; notificationlonger depending on the days difference.
