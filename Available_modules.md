@@ -27,8 +27,8 @@ The <b>m_opzet_api.lua</b> script is created for those municipalities that use O
 ## m_recycleapp-be
 This script is for the site recycleapp.be (use to be www.ophaalkalender.be) for the municipalities supported by https://www.fostplus.be
 
-## m_rova_api
-This script is for the site www.rova.nl for the municipalities supported by Rova like: Amersfoort, Bovenveld, Raalte, Steenwijk, Winterswijk and Zwolle.
+## m_rova_api (decommisioned)
+Please use **m_mijnafvalwijzer** & **m_mijnafvalwijzer_api** for the municipalities supported by Rova like: Amersfoort, Bovenveld, Raalte, Steenwijk, Winterswijk and Zwolle.
 
 ## m_ximmio
 This script is for the site https://wasteapi.2go-mobile.com/api for the municipalities supported by https://ximmio.com/referenties/ like Almere.
