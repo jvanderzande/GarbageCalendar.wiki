@@ -267,7 +267,7 @@
    **mydebug = false**
    -- run the web update module in the foreground with each run for debugging.  
    **testdataload = false**  
-   -- run the web update module in the background with each run for debugging. (testdataload takes presedent)  
+   -- run the web update module in the background with each run for debugging. (testdataload takes precedent)  
    **testdataloadbatch = false**  
    -- trigger a test notification each run for the first record for testing the notification system  
    **testnotification = false**  
