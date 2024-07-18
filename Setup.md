@@ -269,7 +269,7 @@
    **testdataload = false**  
    -- run the web update module in the background with each run for debugging. (testdataload takes precedent)  
    **testdataloadbatch = false**  
-   -- trigger a test notification each run for the first record for testing the notification system  
+   -- trigger a test notification each run for the first record for testing the notification system.
    **testnotification = false**  
 
    to avoid a lot of messages in the Domoticz log.
