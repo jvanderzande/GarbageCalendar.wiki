@@ -7,7 +7,7 @@ When you still can't figure out the issue you have, you can also zip up the belo
    
    * Check these files exist in the directory your defined in garbagecalendarconfig.lua in variable **datafilepath** whether they exist and/or contain errors:  
      * **garbagecalendar_*\*modulename\**.data** => the file containing the result of the webupdate process by the module.
-     * **garbagecalendar_*\*modulename\**_runlog** => log of the last time the script was ran
+     * **garbagecalendar_*\*modulename\**_run.log** => log of the last time the script was ran
      * **garbagecalendar_*\*modulename\**_run_update.log** => log of the last time the script ran the update process in foreground
      * **garbagecalendar_*\*modulename\**_run_webupdate_background.log** => log of the background webupdate process.
      * **garbagecalendar_*\*modulename\**_run_webupdate.log** => log of foreground process that shelled the background webupdate process.
