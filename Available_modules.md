@@ -4,6 +4,18 @@
 This script is for the site [21burgerportaal.mendixcloud.com](https://21burgerportaal.mendixcloud.com/) used by: assen, bar, rmn.
 Set the config field PBPName to one of these: 'assen'/'bar'/'rmn'.
 
+## m_csv (manual input)
+This module can be used to manually provide the garbagetypes and collect dates.
+These dates are provided in an input file defined in the configfile:
+input_csv_file = "garbagecalendar/garbage_input.csv"
+The file format is:
+
+```text
+garbagedate;garbagetype
+20-1-2025;papier
+23-1-2025;GFT
+```
+
 ## m_deafvalapp
 This script is for the site deafvalapp.nl for the municipalities Bergeijk, Bladel, Boekel, Boxmeer, Buren, Cuijk, Culemborg,
 Echt-Susteren, Eersel, Geldermalsen, Grave,Helmond, Lingewaal, Maasdriel, Mill en Sint Hubert, Neder-BetuweNeerijnen,
