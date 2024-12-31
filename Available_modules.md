@@ -6,8 +6,12 @@ Set the config field PBPName to one of these: 'assen'/'bar'/'rmn'.
 
 ## m_csv (manual input)
 This module can be used to manually provide the garbagetypes and collect dates.
-These dates are provided in an input file defined in the configfile:
-input_csv_file = "garbagecalendar/garbage_input.csv"
+These dates are provided in an input file defined in the configfile e.g.:
+
+```lua
+input_csv_file = "gabagecalendar/data/garbage_input.csv"
+```
+
 The file format is:
 
 ```text
