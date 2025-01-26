@@ -202,6 +202,11 @@
       --    ldesc = long garbage type description from Website when available, will be replaced by table description when not
       --    tdesc = Use the description available in the table text field
       textformat = "wd dd mmm - tdesc"
+      --
+      -- the tdevformat variable can contain the surrounding text device formatting for the total textbox information
+      -- # => Generated lines that need to be surrounded. This variable is ignored when it doesn't contain a # character.
+      -- e.g.: tdevformat = '<div style="font-size : 8px" align="center">#</div>
+      tdevformat = '' -- no formatting
       ```
 
    * #### Standard conversion tables
