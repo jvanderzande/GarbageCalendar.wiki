@@ -63,6 +63,7 @@
       |m_opzet|R|R|O|R|||
       |m_opzet_api|R|R|O|R|||
       |m_recycleapp-be|R|R|O||R||
+      |m_rova_api|R|R|O||||
       |m_ximmio|R|R|O||||R|
       |m_zuidlimburg|R|R|O||||
 
@@ -80,6 +81,7 @@
       --websitemodule = "m_opzet"
       --websitemodule = "m_opzet_api"
       --websitemodule = "m_recycleapp-be"
+      --websitemodule = "m_rova_api"
       --websitemodule = "m_ximmio"
       --websitemodule = "m_zuidlimburg"
       ----Special module read heading in the file for details
