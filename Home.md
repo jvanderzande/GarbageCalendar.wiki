@@ -22,3 +22,7 @@ The main changes are:
   * [Setup](Setup)
   * [Add own notification code](Notifications)
   * [Testing/debugging](Testing)
+
+
+In case you want to buy me a nice dram of peaty Whisky: :smile:  
+[![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.me/jvdzande)
