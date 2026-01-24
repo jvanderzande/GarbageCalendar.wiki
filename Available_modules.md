@@ -50,3 +50,6 @@ This script is for the site https://wasteapi.2go-mobile.com/api for the municipa
 
 ## m_zuidlimburg (RD4)
 This script is for the site www.rd4info.nl for the municipalities in Zuid Limburg.
+
+## m_rd4_api
+This is the API module for m_zuidlimburg, as some won't work anymore with m_zuidlimburg.

@@ -62,6 +62,7 @@
       |m_omrin|R|R|O||||
       |m_opzet|R|R|O|R|||
       |m_opzet_api|R|R|O|R|||
+      |m_rd4_api|R|R|O||||
       |m_recycleapp-be|R|R|O||R||
       |m_rova_api|R|R|O||||
       |m_ximmio|R|R|O||||R|
@@ -80,6 +81,7 @@
       --websitemodule = "m_omrin"
       --websitemodule = "m_opzet"
       --websitemodule = "m_opzet_api"
+      --websitemodule = "m_rd4_api"
       --websitemodule = "m_recycleapp-be"
       --websitemodule = "m_rova_api"
       --websitemodule = "m_ximmio"
