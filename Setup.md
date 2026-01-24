@@ -16,7 +16,7 @@
 1. ### Install scripts
 
    Download [the project zipfile](https://github.com/jvanderzande/GarbageCalendar/archive/master.zip) 
-   and unzip the main script **"script_time_garbagecalendar.lua"** and **"garbagecalendar"** directory **one** of these 2 directories:
+   and unzip the main script **"script_time_garbagecalendar.lua"** and **"garbagecalendar"** directory to **one** of these 2 directories:
    * **"domoticz/scripts/lua"** directory to use the standard LUA event system.  
    -or-  
    * **"domoticz/scripts/dzvents/scripts"** directory in case you want to run the script with **DzVents**  
