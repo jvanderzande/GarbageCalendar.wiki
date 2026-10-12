@@ -27,14 +27,22 @@
    * **"/opt/domoticz/scripts/dzvents/scripts"** directory in case you want to run the script with **DzVents**
 
    The data directory will be created in the garbagecalender subdirectory by default, which will contain the logs and retrieved data.  
-   You could also specify your own data directory in the config file as defined in a later step on this page.
+   You could also specify your own data directory in the config file as defined in a later step on this page.  
+   
+   **!! IMPORTANT !!** : After unzip is completed, ensure the structure is correct or else the domoticz eventsytem will not see the scripts:  
+   - Standard LUA: 
+     - **".../scripts/lua/script_time_garbagecalendar.lua"**
+     - **".../scripts/lua/garbagecalendar/"** -> containing all other scripts and config
+   - DzVents:
+     - **".../scripts/dzvents/scripts/lua/script_time_garbagecalendar.lua"**
+     - **".../scripts/dzvents/scripts/lua/garbagecalendar/"** -> containing all other scripts and config
 
-1. ### Create personal config
+2. ### Create personal config
 
    Go into directory **"garbagecalendar/"** and copy file **"garbagecalendarconfig_model.lua"** to **"garbagecalendarconfig.lua"** to create your personal config file.
    **"garbagecalendarconfig.lua"** will contain your personal setup and preferences used by the process. This file isn't updated when you upgrade the scripts from Github, so you will have to do this manually in case of changes/additions.
 
-4. ### Update your personal configuration
+3. ### Update your personal configuration
 
    Edit the following information in file **"garbagecalendarconfig.lua"**:
 
@@ -269,7 +277,7 @@
       IcalNotify = 12                -- Notification Time in hours before event. 0=no notification
       ```
 
-5. ### We're done
+4. ### We're done
 
    You should be ready to go now. Ensure you reset the these settings in the config:  
    -- run the script as it normally does when any of the scheduled times is the current time  
