@@ -2,7 +2,7 @@
 
 ## m_burgerportaal
 This script is for the site [21burgerportaal.mendixcloud.com](https://21burgerportaal.mendixcloud.com/) used by: assen, bar, rmn.
-Set the config field PBPName to one of the names listed at the top of the module or : 'assen'/'bar'/'rmn'.
+Set the config field PBPName to one of the names listed at the top of the module or use the number for the city.
 
 ## m_csv (manual input)
 This module can be used to manually provide the garbagetypes and collect dates.
@@ -29,7 +29,7 @@ Oirschot, Reusel-De Mierden, Sint Anthonis, Someren, Son en Breugel, Terneuzen, 
 This script is for the site mijnafvalwijzer.nl and originally based on the idea from this thread/posts by zicht @ http://www.domoticz.com/forum/viewtopic.php?t=17963 and script version by nf999 @ http://www.domoticz.com/forum/viewtopic.php?f=61&t=17963&p=174908#p169637  
 
 ## m_montferland
-This script is for the site www.montferland.afvalwijzer.net used by the municipality Montferland.
+This script is for the site [www.montferland.afvalwijzer.net](https://www.montferland.info/digitale-afvalwijzer) used by the municipality Montferland.
 ## m_opzet & m_opzet_api
 The <b>m_opzet.lua</b> module script is a generic screen scraping script for all municipalities that use the service of OPZET.NL.
 check their website for supported municipalities: http://www.opzet.nl/afvalkalender_digitaal or check the afvalkalender of your municipality and check whether it refers at the bottom of the page to "Ontwerp & techniek: Opzet".<br>
