@@ -59,6 +59,7 @@
       |m_deafvalapp |R|R|O||||
       |m_mijnafvalwijzer|R|R|O|O|||
       |m_Montferland|R|R|O||||
+      |m_omrin|R|R|O||||
       |m_opzet|R|R|O|R|||
       |m_opzet_api|R|R|O|R|||
       |m_rd4_api|R|R|O||||

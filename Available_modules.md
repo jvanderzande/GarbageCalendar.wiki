@@ -31,6 +31,9 @@ This script is for the site mijnafvalwijzer.nl and originally based on the idea 
 ## m_montferland
 This script is for the site [www.montferland.afvalwijzer.net](https://www.montferland.info/digitale-afvalwijzer) used by the municipality Montferland.
 
+## m_omrin
+This script is for the site https://www.omrin.nl/bij-mij-thuis/afval-regelen/afvalkalender used by municipalities in Friesland.
+
 ## m_opzet & m_opzet_api
 The <b>m_opzet.lua</b> module script is a generic screen scraping script for all municipalities that use the service of OPZET.NL.
 check their website for supported municipalities: http://www.opzet.nl/afvalkalender_digitaal or check the afvalkalender of your municipality and check whether it refers at the bottom of the page to "Ontwerp & techniek: Opzet".<br>
